@@ -67,9 +67,15 @@ const {
     document.querySelectorAll('.rv').forEach(el => io.observe(el));
   }
 
-  // Shelf: collapse to 18, readout on hover/focus
+  // Shelf: all 34 on desktop; collapse to the first rows on phones. Readout on hover/focus.
   const books = document.getElementById('books'), all = document.getElementById('showall');
-  books.classList.add('collapsed'); all.hidden = false;
+  const phone = window.matchMedia('(max-width: 859px)');
+  const fitShelf = () => {
+    if (phone.matches) { books.classList.add('collapsed'); all.hidden = false; all.textContent = 'Show all 34'; all.setAttribute('aria-expanded', 'false'); }
+    else { books.classList.remove('collapsed'); all.hidden = true; }
+  };
+  fitShelf();
+  phone.addEventListener('change', fitShelf);
   all.addEventListener('click', () => {
     const c = books.classList.toggle('collapsed');
     all.textContent = c ? 'Show all 34' : 'Show fewer'; all.setAttribute('aria-expanded', !c);
