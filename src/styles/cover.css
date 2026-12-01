@@ -122,7 +122,7 @@ h1,h2,h3,p,figure,blockquote,ol,ul,dl,dd{margin:0}
   .fan-wrap{order:1;margin:0;justify-content:center}
   .fan{--f:150px}
   .fan-cap{display:none}
-  .cover-copy{order:2;margin-top:1.5rem}
+  .cover-copy{order:2;margin-top:1.5rem;align-self:stretch}
   .cover h1{font-size:clamp(3rem,15vw,4.6rem);max-width:none}
   .cover-sub{font-size:1rem;margin-top:1rem}
   .cover-ctas{margin-top:1.4rem;gap:1rem 1.5rem}
