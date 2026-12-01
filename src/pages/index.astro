@@ -18,6 +18,14 @@ const threads = [
   { from: 'Jason Stacy · Coach to Aryna Sabalenka', msg: 'Platte didn’t just help with my ideas. He created some that fit perfectly into what I do.', reply: 'Thank you, Jason.' },
   { from: 'Luke Falk · Former NFL quarterback', msg: 'If you’re looking to write a book, call Platte.', reply: 'Thank you, Luke.' },
 ];
+// The photo that fades in with each exchange (same order as `threads`).
+const photos = [
+  { img: 'platte-number-one', w: 1400, h: 1447, pos: '50% 30%', cut: true, alt: 'Platte F. Clark smiling and holding up one finger' },
+  { img: 'lisa-platte-houston', w: 1085, h: 1355, pos: '50% 30%', alt: 'Lisa Nichols on stage in Houston with her hand on Platte Clark’s shoulder' },
+  { img: 'platte-jay', w: 900, h: 1116, pos: '50% 30%', alt: 'Platte Clark with Jay Schwedelson holding Stupider People Have Done It' },
+  { img: 'jason-platte', w: 1200, h: 1500, pos: '50% 40%', alt: 'Jason Stacy and Platte Clark' },
+  { img: 'luke-falk-platte', w: 1200, h: 1600, pos: '50% 30%', alt: 'Luke Falk holding The Mind Strength Playbook beside Platte Clark' },
+];
 // The right-hand column that goes with each exchange (same order as `threads`).
 // All copy is from the current site: book data, the old Lisa/Jason/Luke/NowShipping sections.
 const stories = [
@@ -65,35 +73,16 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 
 <main id="main">
 
-<!-- ============ OPENING: Lisa's line, on stage ============ -->
-<section class="hero" aria-label="Lisa Nichols on Straw Dogs">
-  <div class="hero-photo">
-    <img src="/images/lisa-platte-houston.webp" alt="Lisa Nichols on stage in Houston with her hand on Platte Clark’s shoulder" width="1085" height="1355" fetchpriority="high">
-  </div>
-  <div class="wrap hero-copy">
-    <p class="over">Overheard on stage · Speak &amp; Write, Houston</p>
-    <blockquote class="quote">“One of the best‑kept secrets <em>in the highest demand.</em>”</blockquote>
-    <p class="cite"><b>Lisa Nichols</b> · Featured in <i>The Secret</i> and on Oprah</p>
-    <h1 class="h1">Straw Dogs Development <span aria-hidden="true">·</span> Ghostwriting for speakers, founders and experts</h1>
-  </div>
-</section>
-
-<!-- ============ NAMES ============ -->
-<section class="names" id="names" aria-label="Names on the work">
-  <div class="mask">
-    <div class="track">
-      <ul>{names.map(x => <li class={x.house ? 'house' : undefined}>{x.n}</li>)}</ul>
-      <ul aria-hidden="true">{names.map(x => <li class={x.house ? 'house' : undefined}>{x.n}</li>)}</ul>
-    </div>
-  </div>
-  <div class="wrap names-bar"><span>Names on the work</span><button type="button" id="names-pause" aria-pressed="false">Pause</button></div>
-</section>
-
-<!-- ============ COVER STORY: Daymaker ============ -->
-<section class="sec story" aria-labelledby="story-h">
+<!-- ============ OPENING: the conversation, one author at a time ============ -->
+<section class="story" aria-labelledby="story-h">
+  <h1 class="wrap h1">Straw Dogs Development <span aria-hidden="true">·</span> Ghostwriting for speakers, founders and experts</h1>
   <div class="wrap spread">
     <div class="dm-stage">
-      <img class="dm-photo" src="/images/platte-number-one.webp" alt="Platte F. Clark smiling and holding up one finger" width="1400" height="1447" loading="lazy" decoding="async">
+      <div class="dm-photos" id="photos">
+        {photos.map((ph, k) => (
+          <img class={(k === 0 ? 'on ' : '') + (ph.cut ? 'cut' : '')} src={`/images/${ph.img}.webp`} alt={ph.alt} aria-hidden={k === 0 ? undefined : 'true'} width={ph.w} height={ph.h} style={`object-position:${ph.pos}`} fetchpriority={k === 0 ? 'high' : undefined} loading={k < 2 ? 'eager' : 'lazy'} decoding="async">
+        ))}
+      </div>
       <div class="thread" id="thread" role="group" aria-label="Messages from authors">
         <p class="from">Jeff Jackel · co-author</p>
         <p class="bubble in">Platte! We did it!! We’re #1 in all three categories!!!</p>
@@ -119,6 +108,17 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
       ))}
     </div>
   </div>
+</section>
+
+<!-- ============ NAMES ============ -->
+<section class="names" id="names" aria-label="Names on the work">
+  <div class="mask">
+    <div class="track">
+      <ul>{names.map(x => <li class={x.house ? 'house' : undefined}>{x.n}</li>)}</ul>
+      <ul aria-hidden="true">{names.map(x => <li class={x.house ? 'house' : undefined}>{x.n}</li>)}</ul>
+    </div>
+  </div>
+  <div class="wrap names-bar"><span>Names on the work</span><button type="button" id="names-pause" aria-pressed="false">Pause</button></div>
 </section>
 
 <!-- ============ THE SHELF ============ -->

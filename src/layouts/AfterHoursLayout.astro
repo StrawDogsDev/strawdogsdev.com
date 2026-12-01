@@ -60,7 +60,7 @@ const {
   const th = document.getElementById('thread'), data = document.getElementById('thread-data');
   if (th && data && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const T = JSON.parse(data.textContent), ctrl = document.getElementById('thread-ctrl'), pb = document.getElementById('thread-pause');
-    const panels = [...document.querySelectorAll('#stories .panel')];
+    const panels = [...document.querySelectorAll('#stories .panel, #photos img')];
     const dots = ctrl.querySelector('.dots'); T.forEach(() => dots.appendChild(document.createElement('span')));
     ctrl.hidden = false; th.classList.add('js');
     let i = 0, paused = false, hold = false, seen = false, timer = null, step = 0;
@@ -69,7 +69,7 @@ const {
     // Each step: [delay before running it, action]
     const steps = [
       [0,    () => { th.classList.remove('leaving'); th.replaceChildren(el('p', 'from', T[i].from), typing(false)); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
-        panels.forEach((pn, k) => { const on = k === i; pn.classList.toggle('on', on); if (on) pn.removeAttribute('aria-hidden'); else pn.setAttribute('aria-hidden', 'true'); }); }],
+        panels.forEach(pn => { const on = pn.parentNode.children[i] === pn; pn.classList.toggle('on', on); if (on) pn.removeAttribute('aria-hidden'); else pn.setAttribute('aria-hidden', 'true'); }); }],
       [1300, () => { th.lastChild.replaceWith(el('p', 'bubble in', T[i].msg)); }],
       [1500, () => { th.appendChild(typing(true)); }],
       [1100, () => { th.lastChild.replaceWith(el('p', 'bubble out', T[i].reply)); }],
