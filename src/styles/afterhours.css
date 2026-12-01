@@ -102,6 +102,41 @@ em{font-family:var(--serif);font-weight:300;font-style:italic;color:var(--glow)}
 @media (max-width:760px){.creds{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- the two who write it ---------- */
+/* ---------- latest: the Daymaker news on a light pane ---------- */
+.latest{background:var(--cream);color:#1A1D26;padding:clamp(2.5rem,5vw,4rem) 0 0;overflow:hidden}
+.latest-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:stretch}
+.lt-stage{position:relative;max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end}
+.lt-fig{position:relative}
+.lt-photo{display:block;width:100%}
+.lt-thread{position:absolute;bottom:60%;right:-4%;width:min(58%,20rem);display:flex;flex-direction:column;gap:.5rem}
+.lt-thread .from{margin:0 0 .1rem .9rem;font-family:var(--mono);font-size:.66rem;color:#5E5A52}
+.latest .bubble{padding:.8rem 1.1rem;font-size:17px;font-weight:500;line-height:1.35;border-radius:20px;max-width:94%;box-shadow:0 14px 30px -18px rgba(20,30,60,.45)}
+.latest .bubble.in{align-self:flex-start;background:#fff;color:#1A1D26;border-bottom-left-radius:5px}
+.latest .bubble.out{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+.lt-copy{padding-bottom:clamp(3.5rem,7vw,6rem);max-width:32rem;align-self:center}
+.lt-kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:1.2rem}
+.latest h2{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(2.3rem,4.4vw,3.8rem);letter-spacing:-.025em;line-height:1;text-wrap:balance}
+.latest h2 em{color:var(--blue)}
+.lt-body{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;color:#5E5A52}
+.lt-ledger{margin:1.8rem 0 0;border-top:1px solid rgba(26,29,38,.25)}
+.lt-ledger li{display:grid;grid-template-columns:2.8rem 1fr auto;align-items:baseline;gap:.8rem;padding:.7rem 0;border-bottom:1px solid rgba(26,29,38,.12)}
+.lt-ledger .no{font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1;color:var(--blue)}
+.lt-ledger .cat{font-family:var(--serif);font-weight:300;font-size:1.15rem}
+.lt-ledger .lst{font-family:var(--mono);font-size:.66rem;color:#6B675E;white-space:nowrap}
+.fan-fig{margin:2.4rem 0 0 1.4rem;display:inline-flex;flex-direction:column;align-items:center;gap:1rem}
+.fan{--f:150px;position:relative;width:calc(var(--f)*1.72);height:calc(var(--f)*1.62)}
+.fan img{position:absolute;border-radius:2px;box-shadow:0 24px 40px -14px rgba(26,29,38,.4),0 2px 6px rgba(26,29,38,.12)}
+.fan .b1{width:calc(var(--f)/1.15);left:0;top:15%;transform:rotate(-8deg);transform-origin:bottom right}
+.fan .b2{width:calc(var(--f)/1.15);right:0;top:13%;transform:rotate(7deg);transform-origin:bottom left}
+.fan .f1{width:var(--f);left:50%;top:2%;transform:translateX(-50%);z-index:2}
+.fan-fig figcaption{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#6B675E}
+@media (max-width:860px){
+  .latest-grid{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+  .lt-copy{order:-1;padding-bottom:0}
+  .lt-thread{right:0;width:64%}
+  .latest .bubble{font-size:14.5px;padding:.6rem .9rem}
+  .fan{--f:120px}
+}
 .mast-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
 .mast-pic img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:40% 30%;-webkit-mask-image:radial-gradient(ellipse 72% 82% at 45% 45%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 72% 82% at 45% 45%,#000 52%,transparent 100%)}
 .mast h2{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(2.1rem,4vw,3.4rem);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
