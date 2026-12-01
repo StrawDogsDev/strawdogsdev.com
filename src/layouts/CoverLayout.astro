@@ -1,6 +1,6 @@
 ---
 // Homepage layout for "The Cover" design. Self-contained styles (cover.css),
-// so it does not load the Tailwind global.css used by /partners.
+// so it does not load a Tailwind global stylesheet.
 import '../styles/cover.css';
 
 interface Props {
@@ -67,80 +67,61 @@ const {
     document.querySelectorAll('.rv').forEach(el => io.observe(el));
   }
 
-  // Shelf: all 34 on desktop; collapse to the first rows on phones. Readout on hover/focus.
-  const books = document.getElementById('books'), all = document.getElementById('showall');
-  const phone = window.matchMedia('(max-width: 859px)');
-  const fitShelf = () => {
-    if (phone.matches) { books.classList.add('collapsed'); all.hidden = false; all.textContent = 'Show all 34'; all.setAttribute('aria-expanded', 'false'); }
-    else { books.classList.remove('collapsed'); all.hidden = true; }
-  };
-  fitShelf();
-  phone.addEventListener('change', fitShelf);
-  all.addEventListener('click', () => {
-    const c = books.classList.toggle('collapsed');
-    all.textContent = c ? 'Show all 34' : 'Show fewer'; all.setAttribute('aria-expanded', !c);
-  });
-  const ro = { cat: r('r-cat'), title: r('r-title'), who: r('r-who'), note: r('r-note') };
-  function r(id) { return document.getElementById(id); }
-  let lit = books.querySelector('.book-btn'); lit.classList.add('lit');
-  const show = b => { lit && lit.classList.remove('lit'); lit = b; b.classList.add('lit'); for (const k in ro) ro[k].textContent = b.dataset[k]; };
-  books.addEventListener('mouseover', e => { const b = e.target.closest('.book-btn'); if (b) show(b); });
-  books.addEventListener('focusin', e => { const b = e.target.closest('.book-btn'); if (b) show(b); });
-  books.addEventListener('click', e => { const b = e.target.closest('.book-btn'); if (b) show(b); });
-
-  // The reel. Crossfade, 8 s per quote, only in view, one cycle, ends on Luke.
-  // Never touches wheel, touch or scroll position.
-  const reel = document.getElementById('words'), wrap = document.getElementById('slides');
-  if (reduce || !wrap.animate) return;                   // static: all four stacked
-  const slides = [...wrap.querySelectorAll('.slide')], tabs = [...reel.querySelectorAll('.tab')];
-  const pauseBtn = document.getElementById('pause'), DUR = 8000;
-  let i = 0, anim = null, auto = true, userPaused = false, hover = false, focus = false, seen = false;
-  reel.classList.add('js'); wrap.classList.add('on');
-  const icon = { pause: '<rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/>', play: '<path d="M2 1l9 5-9 5z"/>' };
-  const label = () => {
-    const running = auto && !userPaused;
-    pauseBtn.querySelector('svg').innerHTML = running ? icon.pause : icon.play;
-    pauseBtn.querySelector('span').textContent = running ? 'Pause' : (auto ? 'Play' : 'Replay');
-    pauseBtn.setAttribute('aria-pressed', !running);
-  };
-  const sync = () => { if (!anim) return; (auto && !userPaused && !hover && !focus && seen && !document.hidden) ? anim.play() : anim.pause(); };
-  function go(n, byUser) {
-    wrap.setAttribute('aria-live', byUser ? 'polite' : 'off');
-    if (anim) { anim.cancel(); anim = null; }
-    i = n;
-    slides.forEach((s, k) => { const on = k === n; s.classList.toggle('is-active', on); s.setAttribute('aria-hidden', !on); });
-    tabs.forEach((t, k) => { const on = k === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; t.querySelector('.fill').style.transform = 'scaleX(0)'; });
-    const fill = tabs[n].querySelector('.fill');
-    if (auto && n < slides.length - 1) {
-      anim = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DUR, easing: 'linear', fill: 'forwards' });
-      anim.pause(); anim.onfinish = () => go(i + 1, false); sync();
-    } else {
-      if (n === slides.length - 1 && auto) { auto = false; }   // one full cycle: rest on Luke
-      fill.style.transform = 'scaleX(1)';
-    }
-    label();
-  }
-  tabs.forEach((t, k) => {
-    t.addEventListener('click', () => { auto = false; go(k, true); });
-    t.addEventListener('keydown', e => {
-      const d = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (d === undefined) return;
-      e.preventDefault(); const n = Math.max(0, Math.min(3, d === -99 ? 0 : d === 99 ? 3 : (k + d + 4) % 4));
-      auto = false; go(n, true); tabs[n].focus();
+  // Collection: one row of jackets, the rest behind a toggle.
+  const grid = document.getElementById('books'), all = document.getElementById('showall');
+  if (grid && all) {
+    all.hidden = false; grid.classList.add('collapsed');
+    all.addEventListener('click', () => {
+      const c = grid.classList.toggle('collapsed');
+      all.textContent = c ? 'See all ' + grid.children.length : 'Show fewer'; all.setAttribute('aria-expanded', String(!c));
     });
-  });
-  pauseBtn.addEventListener('click', () => {
-    if (!auto) { auto = true; userPaused = false; hover = false; go(i === slides.length - 1 ? 0 : i, true); return; }
-    userPaused = !userPaused; if (!userPaused) hover = false; label(); sync();
-  });
-  reel.addEventListener('mouseenter', () => { hover = true; sync(); });
-  reel.addEventListener('mouseleave', () => { hover = false; sync(); });
-  reel.addEventListener('focusin', e => { focus = e.target !== pauseBtn; sync(); });
-  reel.addEventListener('focusout', e => { if (!reel.contains(e.relatedTarget)) { focus = false; sync(); } });
-  document.addEventListener('visibilitychange', sync);
-  new IntersectionObserver(es => { seen = es[0].isIntersecting; sync(); }, { threshold: .5 }).observe(wrap);
-  go(0, false);
-})();
+  }
 
+  // Introduction note: posts to Netlify Forms without leaving the page. Falls back to a normal POST without JS.
+  const form = document.getElementById('intro-form'), done = document.getElementById('intro-done'), err = document.getElementById('intro-err');
+  if (form) form.addEventListener('submit', async e => {
+    e.preventDefault(); err.hidden = true;
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!r.ok) throw new Error(r.status);
+      form.hidden = true; done.hidden = false; done.focus();
+    } catch (_) { err.hidden = false; btn.disabled = false; }
+  });
+
+  // Cover story: plays each exchange in turn; the right column follows. Static (Jeff's text) without JS or with reduced motion.
+  const th = document.getElementById('thread'), data = document.getElementById('thread-data');
+  if (th && data && !reduce) {
+    const T = JSON.parse(data.textContent), ctrl = document.getElementById('thread-ctrl'), pb = document.getElementById('thread-pause');
+    const panels = [...document.querySelectorAll('#panels .panel')];
+    const dots = ctrl.querySelector('.dots'); T.forEach(() => dots.appendChild(document.createElement('span')));
+    ctrl.hidden = false; th.classList.add('js'); document.getElementById('panels').classList.add('js');
+    let i = 0, paused = false, hold = false, seen = false, timer = null, step = 0;
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; if (txt) e.textContent = txt; return e; };
+    const typing = me => { const t = el('span', 'typing' + (me ? ' me' : '')); t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i><i></i><i></i>'; return t; };
+    const steps = [
+      [0,    () => { th.classList.remove('leaving'); th.replaceChildren(el('p', 'from', T[i].from), typing(false)); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+        panels.forEach((pn, k) => { const on = k === i; pn.classList.toggle('on', on); if (on) pn.removeAttribute('aria-hidden'); else pn.setAttribute('aria-hidden', 'true'); }); }],
+      [1300, () => { th.lastChild.replaceWith(el('p', 'bubble in', T[i].msg)); }],
+      [1500, () => { th.appendChild(typing(true)); }],
+      [1100, () => { th.lastChild.replaceWith(el('p', 'bubble out', T[i].reply)); }],
+      [6500, () => { th.classList.add('leaving'); }],
+      [600,  () => { i = (i + 1) % T.length; step = -1; }],
+    ];
+    const running = () => !paused && !hold && seen && !document.hidden;
+    const tick = () => { clearTimeout(timer); if (!running()) return;
+      const [, act] = steps[step]; act(); step++; if (step >= steps.length) step = 0;
+      timer = setTimeout(tick, steps[step][0]); };
+    const resume = () => { clearTimeout(timer); if (running()) timer = setTimeout(tick, steps[step][0] || 400); };
+    step = 4; dots.children[0].classList.add('on');
+    pb.addEventListener('click', () => { paused = !paused; pb.setAttribute('aria-pressed', String(paused)); pb.textContent = paused ? 'Play' : 'Pause'; resume(); });
+    const stage = th.closest('.spread');
+    stage.addEventListener('mouseenter', () => { hold = true; clearTimeout(timer); });
+    stage.addEventListener('mouseleave', () => { hold = false; resume(); });
+    document.addEventListener('visibilitychange', resume);
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; resume(); }, { threshold: .4 }).observe(stage);
+  }
+})();
     </script>
   </body>
 </html>
