@@ -13,10 +13,11 @@ const names = [
 // Jeff's is the real text message; the others are client testimonials from this site shown as messages.
 const threads = [
   { from: 'Jeff Jackel · co-author', msg: 'Platte! We did it!! We’re #1 in all three categories!!!', reply: 'That’s awesome! Congrats!!' },
-  { from: 'Lisa Nichols · Featured in The Secret', msg: 'One of the best-kept secrets in the highest demand.', reply: 'Thank you, Lisa.' },
-  { from: 'Jay Schwedelson · Stupider People Have Done It', msg: 'Platte really nailed it, which is no small feat ’cause I handed him a bit of chaos.', reply: 'Thank you, Jay.' },
+  { from: 'Lisa Nichols · Featured in The Secret', msg: 'One of the best-kept secrets in the highest demand.', reply: 'Lisa, you’re an absolute legend. Thank you!' },
+  { from: 'Jay Schwedelson · Stupider People Have Done It', msg: 'Platte really nailed it, which is no small feat ’cause I handed him a bit of chaos.', reply: 'Your hotel story may be one of the funniest things I’ve ever read!' },
   { from: 'Jason Stacy · Coach to Aryna Sabalenka', msg: 'Platte didn’t just help with my ideas. He created some that fit perfectly into what I do.', reply: 'Thank you, Jason.' },
-  { from: 'Luke Falk · Former NFL quarterback', msg: 'If you’re looking to write a book, call Platte.', reply: 'Thank you, Luke.' },
+  { from: 'Luke Falk · Former NFL quarterback', msg: 'If you’re looking to write a book, call Platte.', reply: 'Easy! Easy!' },
+  { from: 'Todd Davis · Chief People Officer, FranklinCovey', msg: 'Every time I book a keynote from my book, I thank you!', reply: 'Todd, you’re simply one of the best humans I know.' },
 ];
 // The photo that fades in with each exchange (same order as `threads`).
 const photos = [
@@ -25,6 +26,8 @@ const photos = [
   { img: 'platte-jay', w: 900, h: 1116, pos: '50% 30%', alt: 'Platte Clark with Jay Schwedelson holding Stupider People Have Done It' },
   { img: 'jason-platte', w: 1200, h: 1500, pos: '50% 40%', alt: 'Jason Stacy and Platte Clark' },
   { img: 'luke-falk-platte', w: 1200, h: 1600, pos: '50% 30%', alt: 'Luke Falk holding The Mind Strength Playbook beside Platte Clark' },
+  // No photo of Todd with Platte yet: his jacket stands in.
+  { img: 'covers/get-better', w: 302, h: 460, pos: '50% 50%', jacket: true, alt: 'Get Better by Todd Davis, book cover' },
 ];
 // The right-hand column that goes with each exchange (same order as `threads`).
 // All copy is from the current site: book data, the old Lisa/Jason/Luke/NowShipping sections.
@@ -49,6 +52,10 @@ const stories = [
     body: '“Going in, I had no idea what the structure, rhythm, or sequencing should look like. Platte laid out a framework that let the book flow. I’ve received countless comments on how well-structured it is, and that’s entirely thanks to him.”',
     rows: [['NFL', 'Former quarterback', 'Career'], ['Now', 'Mental-strength coach', 'Coaching']],
     book: { img: 'mind-strength', w: 307, h: 460, t: 'The Mind Strength Playbook', s: 'Former NFL Quarterback · Mental-Strength Coach', who: 'Luke Falk' } },
+  { kicker: 'FranklinCovey · Keynotes', h: 'The book', em: 'books the stage.',
+    body: 'Todd Davis is Chief People Officer at FranklinCovey. Get Better sets out fifteen practices for building relationships at work, and it is the book that keeps bringing him keynote invitations. He is also a co-author of Everyone Deserves a Great Manager.',
+    rows: [['FC', 'FranklinCovey', 'Publisher'], ['15', 'Practices for relationships at work', 'Get Better'], ['+1', 'Everyone Deserves a Great Manager', 'Co-author']],
+    book: { img: 'get-better', w: 302, h: 460, t: 'Get Better', s: 'Fifteen practices for relationships at work', who: 'Todd Davis · Chief People Officer, FranklinCovey' } },
 ];
 const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 ---
@@ -80,7 +87,7 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
     <div class="dm-stage">
       <div class="dm-photos" id="photos">
         {photos.map((ph, k) => (
-          <img class={(k === 0 ? 'on ' : '') + (ph.cut ? 'cut' : '')} src={`/images/${ph.img}.webp`} alt={ph.alt} aria-hidden={k === 0 ? undefined : 'true'} width={ph.w} height={ph.h} style={`object-position:${ph.pos}`} fetchpriority={k === 0 ? 'high' : undefined} loading={k < 2 ? 'eager' : 'lazy'} decoding="async">
+          <img class={(k === 0 ? 'on ' : '') + (ph.cut ? 'cut' : '') + (ph.jacket ? 'jacket' : '')} src={`/images/${ph.img}.webp`} alt={ph.alt} aria-hidden={k === 0 ? undefined : 'true'} width={ph.w} height={ph.h} style={`object-position:${ph.pos}`} fetchpriority={k === 0 ? 'high' : undefined} loading={k < 2 ? 'eager' : 'lazy'} decoding="async">
         ))}
       </div>
       <div class="thread" id="thread" role="group" aria-label="Messages from authors">

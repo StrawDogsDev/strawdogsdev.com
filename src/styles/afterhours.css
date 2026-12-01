@@ -69,6 +69,7 @@ em{font-family:var(--serif);font-weight:300;font-style:italic;color:var(--glow)}
 .dm-photos img{grid-area:1/1;width:100%;height:100%;object-fit:cover;filter:brightness(.9);opacity:0;transform:scale(1.04);transition:opacity 1.1s ease,transform 7s ease-out}
 .dm-photos img.cut{object-fit:contain;object-position:50% 100%!important}
 .dm-photos img.on{opacity:1;transform:none}
+.dm-photos img.jacket{object-fit:contain;padding:9% 20% 16%;filter:none}
 .dm-photos::after{content:"";grid-area:1/1;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--night) 0%,rgba(18,19,24,.55) 18%,rgba(18,19,24,0) 42%)}
 .thread .from{background:rgba(18,19,24,.6);padding:.15rem .5rem;border-radius:4px;align-self:flex-start;margin-left:.4rem!important}
 .thread{position:absolute;bottom:14%;left:-16%;width:min(60%,20rem);display:flex;flex-direction:column;gap:.45rem;min-height:9.5rem}
