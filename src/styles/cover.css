@@ -255,8 +255,8 @@ p.dropcap::first-letter{font-family:var(--serif);font-weight:400;font-variation-
 .dark .fcard .price.mute{color:var(--cream-mute)}
 .dark .fcard p{color:var(--cream-soft)}
 .dark .fcard a{color:var(--glow)}
-.mast2.dark .mast-pic img{-webkit-mask-image:radial-gradient(ellipse 72% 82% at 45% 45%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 72% 82% at 45% 45%,#000 52%,transparent 100%);border-radius:0}
-.mast2.dark .mast-pic .kp{filter:brightness(.85) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 46% 50% at 50% 52%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 46% 50% at 50% 52%,#000 35%,transparent 100%)}
+.mast2.dark .mast-pic img{-webkit-mask-image:radial-gradient(ellipse 40% 50% at 45% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 40% 50% at 45% 50%,#000 40%,transparent 100%);border-radius:0}
+.mast2.dark .mast-pic .kp{filter:brightness(.85) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 40% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 40% 50% at 50% 50%,#000 40%,transparent 100%)}
 .dark .mast-p{color:var(--cream-soft)}
 .dark .names-list span{color:var(--cream-mute)}
 .dark .names-list .who:hover,.dark .names-list .who:focus{background:rgba(239,232,216,.06)}
