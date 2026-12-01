@@ -237,6 +237,31 @@ p.dropcap::first-letter{font-family:var(--serif);font-weight:400;font-variation-
   .tab{text-align:left}
 }
 
+/* 03 gets its own ground so it doesn't run on from 02's tint.
+   ink: deep ink band with cream type (default). sand: a deeper warm stone. */
+.reel.ink{--r-bg:#1A1D26;--r-text:#F4F0E6;--r-soft:rgba(244,240,230,.72);--r-mute:rgba(244,240,230,.55);--r-ghost:rgba(244,240,230,.06);--r-accent:#9FAEFF;--r-rule:rgba(244,240,230,.18);--r-rule-strong:rgba(244,240,230,.38)}
+.reel.sand{--r-bg:#E9E1CE;--r-text:var(--ink);--r-soft:var(--ink-soft);--r-mute:#5E5A50;--r-ghost:#DDD3BC;--r-accent:var(--blue);--r-rule:rgba(26,35,50,.16);--r-rule-strong:rgba(26,35,50,.32)}
+.reel.ink,.reel.sand{background:var(--r-bg);color:var(--r-text);border-top-color:transparent}
+.reel.ink + .section,.reel.sand + .section{border-top-color:transparent}
+.reel.ink .folio,.reel.sand .folio{color:var(--r-mute)}
+.reel.ink .kicker,.reel.sand .kicker{color:var(--r-accent)}
+.reel.ink .slide .gname,.reel.sand .slide .gname{color:var(--r-ghost)}
+.reel.ink .slide blockquote,.reel.sand .slide blockquote{color:var(--r-text)}
+.reel.ink .slide blockquote em,.reel.sand .slide blockquote em{color:var(--r-accent)}
+.reel.ink .slide .ln,.reel.sand .slide .ln{color:var(--r-soft)}
+.reel.ink .slides:not(.on) .slide + .slide,.reel.sand .slides:not(.on) .slide + .slide{border-top-color:var(--r-rule)}
+.reel.ink .tab,.reel.sand .tab{color:var(--r-mute)}
+.reel.ink .tab:hover,.reel.ink .tab[aria-selected="true"],.reel.sand .tab:hover,.reel.sand .tab[aria-selected="true"]{color:var(--r-text)}
+.reel.ink .tab[aria-selected="true"] b,.reel.sand .tab[aria-selected="true"] b{color:var(--r-accent)}
+.reel.ink .tab .track,.reel.sand .tab .track{background:var(--r-rule)}
+.reel.ink .tab .fill,.reel.sand .tab .fill{background:var(--r-accent)}
+.reel.ink .pause,.reel.sand .pause{border-color:var(--r-rule-strong);color:var(--r-text)}
+.reel.ink .pause:hover,.reel.sand .pause:hover{border-color:var(--r-accent);color:var(--r-accent)}
+.reel.ink .reel-cta .tlink,.reel.sand .reel-cta .tlink{color:var(--r-accent);border-bottom-color:var(--r-accent)}
+.reel.ink .slide figcaption img{box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+.reel.ink :focus-visible{outline-color:var(--r-accent)}
+.reel.ink .polaroid{box-shadow:0 28px 60px -18px rgba(0,0,0,.65)}
+
 /* ---------- 04 · the shelf ---------- */
 .shelf-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.2rem,3vw,2.5rem);align-items:end;margin-bottom:3.5rem;padding-bottom:2rem;border-bottom:1px solid var(--rule-strong)}
 .big-n{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(6rem,13vw,11rem);line-height:.78;letter-spacing:-.05em;color:var(--blue)}
