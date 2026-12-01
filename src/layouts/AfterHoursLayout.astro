@@ -1,0 +1,90 @@
+---
+// Homepage layout for "After Hours" (Dec 2026): the in-the-know boutique, dark.
+// Self-contained styles (afterhours.css); /partners keeps the Tailwind global.css.
+import '../styles/afterhours.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = "Straw Dogs Development: ghostwriting for speakers, founders and experts. “One of the best-kept secrets in the highest demand.” Lisa Nichols",
+  ogImage = "https://strawdogsdev.com/images/og-image.jpg",
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121318" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Straw Dogs Development" />
+    <link rel="canonical" href="https://strawdogsdev.com/" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://strawdogsdev.com/" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+(() => {
+  // Name ticker: pause/play button; hover and focus also pause (CSS). Static under reduced motion (CSS).
+  const mq = document.getElementById('names'), pb = document.getElementById('names-pause');
+  if (pb) pb.addEventListener('click', () => {
+    const p = mq.classList.toggle('paused');
+    pb.setAttribute('aria-pressed', String(p)); pb.textContent = p ? 'Play' : 'Pause';
+  });
+
+  // Shelf spotlight: a soft pool of light follows the pointer across the jackets.
+  const lamp = document.getElementById('work');
+  if (lamp && matchMedia('(hover: hover)').matches) lamp.addEventListener('pointermove', e => {
+    const r = lamp.getBoundingClientRect();
+    lamp.style.setProperty('--lx', (e.clientX - r.left) + 'px'); lamp.style.setProperty('--ly', (e.clientY - r.top) + 'px');
+  });
+
+  // Shelf: first 12 jackets, the rest behind a toggle.
+  const grid = document.getElementById('books'), all = document.getElementById('showall');
+  if (grid && all) {
+    all.hidden = false; grid.classList.add('collapsed');
+    all.addEventListener('click', () => {
+      const c = grid.classList.toggle('collapsed');
+      all.textContent = c ? 'See all 34' : 'Show fewer'; all.setAttribute('aria-expanded', String(!c));
+    });
+  }
+
+  // Introduction note: posts to Netlify Forms without leaving the page. Falls back to a normal POST without JS.
+  const form = document.getElementById('intro-form'), done = document.getElementById('intro-done'), err = document.getElementById('intro-err');
+  if (form) form.addEventListener('submit', async e => {
+    e.preventDefault(); err.hidden = true;
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!r.ok) throw new Error(r.status);
+      form.hidden = true; done.hidden = false; done.focus();
+    } catch (_) { err.hidden = false; btn.disabled = false; }
+  });
+})();
+    </script>
+  </body>
+</html>

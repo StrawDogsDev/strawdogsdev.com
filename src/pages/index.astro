@@ -1,5 +1,5 @@
 ---
-import RosterLayout from '../layouts/RosterLayout.astro';
+import AfterHoursLayout from '../layouts/AfterHoursLayout.astro';
 import books from '../data/books.json';
 
 // The name ticker. `house` = a publisher, studio or institution (set in italic serif).
@@ -12,7 +12,7 @@ const names = [
 const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 ---
 
-<RosterLayout title="Straw Dogs Development · Ghostwriting for speakers, founders and experts">
+<AfterHoursLayout title="Straw Dogs Development · Ghostwriting for speakers, founders and experts">
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -32,20 +32,18 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 
 <main id="main">
 
-<!-- ============ OPENING: Lisa's line ============ -->
-<div class="wrap">
-  <section class="hero" aria-label="Lisa Nichols on Straw Dogs">
-    <div>
-      <blockquote class="quote">“One of the best‑kept secrets <em>in the highest demand.</em>”</blockquote>
-      <p class="cite"><b>Lisa Nichols</b><span>Featured in The Secret and on Oprah</span><span>Speak &amp; Write, Houston</span></p>
-    </div>
-    <figure>
-      <img src="/images/lisa-platte-houston.webp" alt="Lisa Nichols on stage in Houston with her hand on Platte Clark’s shoulder" width="1085" height="1355" fetchpriority="high">
-      <figcaption>Lisa Nichols with Platte F. Clark, Houston</figcaption>
-    </figure>
-  </section>
-  <h1 class="h1"><span>Straw Dogs Development. Ghostwriting for speakers, founders and experts.</span><span>{books.length} titles on the shelf</span></h1>
-</div>
+<!-- ============ OPENING: Lisa's line, on stage ============ -->
+<section class="hero" aria-label="Lisa Nichols on Straw Dogs">
+  <div class="hero-photo">
+    <img src="/images/lisa-platte-houston.webp" alt="Lisa Nichols on stage in Houston with her hand on Platte Clark’s shoulder" width="1085" height="1355" fetchpriority="high">
+  </div>
+  <div class="wrap hero-copy">
+    <p class="over">Overheard on stage · Speak &amp; Write, Houston</p>
+    <blockquote class="quote">“One of the best‑kept secrets <em>in the highest demand.</em>”</blockquote>
+    <p class="cite"><b>Lisa Nichols</b> · Featured in <i>The Secret</i> and on Oprah</p>
+    <h1 class="h1">Straw Dogs Development <span aria-hidden="true">·</span> Ghostwriting for speakers, founders and experts</h1>
+  </div>
+</section>
 
 <!-- ============ NAMES ============ -->
 <section class="names" id="names" aria-label="Names on the work">
@@ -93,7 +91,7 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 <!-- ============ THE SHELF ============ -->
 <section class="sec" id="work" style="padding-top:0" aria-labelledby="work-h">
   <div class="wrap">
-    <div class="head"><h2 id="work-h">Selected <em>work</em></h2><p>Trade nonfiction · leadership, sales, performance, memoir</p></div>
+    <div class="head"><h2 id="work-h">The <em>collection</em></h2><p>{books.length} titles · leadership, sales, performance, memoir</p></div>
     <ul class="grid" id="books">
       {books.map((b, i) => (
         <li>
@@ -118,15 +116,16 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 </section>
 
 <!-- ============ THE TWO WHO WRITE IT ============ -->
-<section class="band" id="team" aria-labelledby="team-h">
-  <div class="wrap">
+<section class="sec mast" id="team" aria-labelledby="team-h">
+  <div class="wrap mast-grid">
+    <div class="mast-pic"><img src="/images/platte-studio.webp" alt="Platte F. Clark" width="1400" height="1120" loading="lazy"></div>
     <div>
       <h2 id="team-h">The two people you meet are <em>the two who write it.</em></h2>
-      <p>Platte F. Clark is a credited screenwriter on Lionsgate’s The Best Christmas Pageant Ever, author of the Bad Unicorn trilogy for Simon &amp; Schuster, and has spent three decades designing curriculum for FranklinCovey and VitalSmarts. Kennidy Clark carries the book past its first printing: editorial, curriculum and launch.</p>
-    </div>
-    <div class="pair">
-      <figure><img src="/images/platte-studio.webp" alt="Platte F. Clark" width="1400" height="1120" loading="lazy"><figcaption>Platte F. Clark<span>Founder · WGA member</span></figcaption></figure>
-      <figure><img src="/images/kennidy.webp" alt="Kennidy Clark" width="560" height="560" loading="lazy"><figcaption>Kennidy Clark<span>Senior writer</span></figcaption></figure>
+      <p>Every Straw Dogs book is written end to end by the same two people. No hand-off, no subcontractor in another time zone.</p>
+      <div class="names-list">
+        <div><img src="/images/platte-studio.webp" alt="" width="1400" height="1120" loading="lazy"><p><b>Platte F. Clark</b><span>Founder · credited screenwriter, Lionsgate · Bad Unicorn trilogy, Simon &amp; Schuster · three decades of curriculum for FranklinCovey and VitalSmarts · WGA</span></p></div>
+        <div><img src="/images/kennidy.webp" alt="" width="560" height="560" loading="lazy"><p><b>Kennidy Clark</b><span>Senior writer · editorial, curriculum and launch</span></p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -157,7 +156,7 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
   <div class="wrap">
     <div>
       <h2 id="door-h">By <em>introduction.</em></h2>
-      <p class="lede">Nearly every book we write starts with a recommendation. If someone sent you, you’re in the right place. Tell us who, and we’ll find a time to talk.</p>
+      <p class="lede">Nearly every book we write starts with a recommendation, so you’re in the right place. Leave a short note, tell us who sent you, and we’ll find a time to talk.</p>
       <p class="alt">Rather talk first? <a href={CALENDLY} target="_blank" rel="noopener">Pick a time ↗</a><br>platte@strawdogsdev.com</p>
     </div>
     <div>
@@ -203,4 +202,4 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
   </div>
 </footer>
 
-</RosterLayout>
+</AfterHoursLayout>
