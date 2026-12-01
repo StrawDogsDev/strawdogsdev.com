@@ -72,7 +72,7 @@ em{font-family:var(--serif);font-weight:300;font-style:italic;color:var(--glow)}
 .thread.high{bottom:auto;top:0;left:8%}
 .dm-photos img.on{opacity:1}
 .dm-photos img.jacket{object-fit:contain;padding:14% 26% 22%;filter:none}
-.dm-photos::after{content:"";grid-area:1/1;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--night) 0%,rgba(18,19,24,0) 30%,rgba(18,19,24,0) 86%,var(--night) 100%),linear-gradient(180deg,var(--night) 0%,rgba(18,19,24,0) 14%,rgba(18,19,24,0) 70%,var(--night) 100%)}
+.dm-photos::after{content:"";grid-area:1/1;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--night) 0%,rgba(18,19,24,0) 26%,rgba(18,19,24,0) 93%,var(--night) 100%),linear-gradient(180deg,var(--night) 0%,rgba(18,19,24,0) 14%,rgba(18,19,24,0) 70%,var(--night) 100%)}
 .thread .from{background:rgba(18,19,24,.6);padding:.15rem .5rem;border-radius:4px;align-self:flex-start;margin-left:.4rem!important}
 .thread{position:absolute;z-index:2;bottom:14%;left:-16%;width:min(72%,25rem);display:flex;flex-direction:column;gap:.45rem;min-height:9.5rem}
 .thread .from{margin:0 0 .15rem .9rem;font-family:var(--mono);font-size:.66rem;color:var(--cream-mute);text-shadow:0 1px 6px rgba(0,0,0,.6);transition:opacity .4s}
@@ -113,7 +113,7 @@ p.dropcap::first-letter{font-family:var(--serif);font-weight:300;float:left;font
 .bookline .t{font-family:var(--serif);font-size:1.2rem;line-height:1.2}
 .bookline .s{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--cream-soft);font-size:.98rem}
 .bookline .w{margin-top:.35rem;font-family:var(--mono);font-size:.68rem;color:var(--cream-mute)}
-@media (max-width:860px){.spread{grid-template-columns:minmax(0,1fr);gap:4rem}.spread>.dm-stage,.spread>.dm-copy{grid-column:1;grid-row:auto}.dm-photos{aspect-ratio:1/1}.dm-photos img.cut{object-fit:cover;object-position:50% 100%!important}.thread.high{top:0;bottom:auto!important}.dm-stage{padding-bottom:7.5rem}.thread{left:4%!important;bottom:2.4rem!important;width:92%!important;min-height:0}.thread-ctrl{bottom:0}.bubble{font-size:15.5px;padding:.7rem 1rem}.thread{width:74%}.thread .from{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:860px){.spread{grid-template-columns:minmax(0,1fr);gap:4rem}.spread>.dm-stage,.spread>.dm-copy{grid-column:1;grid-row:auto}.dm-photos{aspect-ratio:1/1}.dm-photos img.cut{object-fit:cover;object-position:62% 0!important}.thread.high{top:0;bottom:auto!important}.dm-stage{padding-bottom:7.5rem}.thread{left:4%!important;bottom:2.4rem!important;width:92%!important;min-height:0}.thread-ctrl{bottom:0}.bubble{font-size:15.5px;padding:.7rem 1rem}.thread{width:74%}.thread .from{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:420px){.bubble{font-size:14.5px}}
 
 /* ---------- the collection: a lamp follows the pointer ---------- */
