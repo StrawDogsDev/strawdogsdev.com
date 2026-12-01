@@ -156,6 +156,12 @@ p.dropcap::first-letter{font-family:var(--serif);font-weight:300;float:left;font
 .names-list div{display:flex;gap:1rem;align-items:center}
 .names-list img{flex:0 0 56px;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:45% 25%}
 .names-list b{display:block;font-weight:600}
+.mast-pic{display:grid}.mast-pic img{grid-area:1/1;transition:opacity .6s ease}
+.mast-pic .kp{opacity:0;object-position:50% 30%;filter:brightness(.85) saturate(.85);-webkit-mask-image:radial-gradient(ellipse 46% 50% at 50% 52%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 46% 50% at 50% 52%,#000 35%,transparent 100%)}
+.mast-grid:has(.kc:hover,.kc:focus) .mast-pic .kp{opacity:1}
+.mast-grid:has(.kc:hover,.kc:focus) .mast-pic .pp{opacity:0}
+.names-list .kc{cursor:default;border-radius:6px;margin:-.4rem;padding:.4rem;transition:background .3s;outline-offset:2px}
+.names-list .kc:hover,.names-list .kc:focus{background:rgba(239,232,216,.05)}
 .names-list span{display:block;font-size:.82rem;color:var(--cream-mute);line-height:1.5}
 @media (max-width:860px){.mast-grid{grid-template-columns:minmax(0,1fr)}}
 
