@@ -117,17 +117,6 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
   </div>
 </section>
 
-<!-- ============ NAMES ============ -->
-<section class="names" id="names" aria-label="Names on the work">
-  <div class="mask">
-    <div class="track">
-      <ul>{names.map(x => <li class={x.house ? 'house' : undefined}>{x.n}</li>)}</ul>
-      <ul aria-hidden="true">{names.map(x => <li class={x.house ? 'house' : undefined}>{x.n}</li>)}</ul>
-    </div>
-  </div>
-  <div class="wrap names-bar"><span>Names on the work</span><button type="button" id="names-pause" aria-pressed="false">Pause</button></div>
-</section>
-
 <!-- ============ THE SHELF ============ -->
 <section class="sec" id="work" style="padding-top:0" aria-labelledby="work-h">
   <div class="wrap">
