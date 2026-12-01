@@ -91,12 +91,6 @@ const {
     new IntersectionObserver(es => { seen = es[0].isIntersecting; resume(); }, { threshold: .4 }).observe(stage);
   }
 
-  // Shelf spotlight: a soft pool of light follows the pointer across the jackets.
-  const lamp = document.getElementById('work');
-  if (lamp && matchMedia('(hover: hover)').matches) lamp.addEventListener('pointermove', e => {
-    const r = lamp.getBoundingClientRect();
-    lamp.style.setProperty('--lx', (e.clientX - r.left) + 'px'); lamp.style.setProperty('--ly', (e.clientY - r.top) + 'px');
-  });
 
   // Shelf: first 12 jackets, the rest behind a toggle.
   const grid = document.getElementById('books'), all = document.getElementById('showall');

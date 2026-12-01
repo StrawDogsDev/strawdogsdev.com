@@ -101,12 +101,9 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
     <div class="dm-copy" id="stories">
       {stories.map((st, k) => (
         <article class={k === 0 ? 'panel on' : 'panel'} aria-hidden={k === 0 ? undefined : 'true'} data-i={k}>
-          <p class="kicker"><span class="pulse" aria-hidden="true"></span>{st.kicker}</p>
+          <p class="kicker">{st.kicker}</p>
           {k === 0 ? <h2 id="story-h">{st.h} <em>{st.em}</em></h2> : <h3 class="h2like">{st.h} <em>{st.em}</em></h3>}
-          <p class="dropcap">{st.body}</p>
-          <ol class="ledger">
-            {st.rows.map(r => <li><span class="no">{r[0]}</span><span class="cat">{r[1]}</span><span class="lst">{r[2]}</span></li>)}
-          </ol>
+          <p class="lede">{st.body}</p>
           <div class="bookline">
             <img src={`/images/covers/${st.book.img}.webp`} alt={`${st.book.t} book cover`} width={st.book.w} height={st.book.h} loading="lazy">
             <div><p class="t">{st.book.t}</p><p class="s">{st.book.s}</p><p class="w">{st.book.who}</p></div>
@@ -125,22 +122,10 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
       {books.map((b, i) => (
         <li>
           <img src={`/images/covers/${b.img}.webp`} alt={`${b.title}, ${b.who}`} width={b.w} height={b.h} loading={i < 6 ? 'eager' : 'lazy'} decoding="async">
-          <p class="meta"><b>{b.title}</b><span>{b.who}</span><i>{b.cat}</i></p>
         </li>
       ))}
     </ul>
     <button class="showall" id="showall" type="button" aria-expanded="false" aria-controls="books" hidden>See all {books.length}</button>
-  </div>
-</section>
-
-<!-- ============ CREDITS ============ -->
-<section class="creds-sec" aria-label="Credits">
-  <div class="wrap">
-    <div class="creds">
-      <div><b>#1 Bestseller</b><span>Stupider People Have Done It · Jay Schwedelson, 2026</span></div>
-      <div><b>Credited screenwriter</b><span>The Best Christmas Pageant Ever · Lionsgate, 2024</span></div>
-      <div><b>250,000+ copies</b><span>Bad Unicorn trilogy · Simon &amp; Schuster</span></div>
-    </div>
   </div>
 </section>
 
@@ -156,15 +141,6 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
         <div class="kc" tabindex="0"><img src="/images/kennidy.webp" alt="" width="560" height="560" loading="lazy"><p><b>Kennidy Clark</b><span>Senior writer · primary ghostwriter on multiple author projects · instructional design, analysis, copywriting and scriptwriting for Mastermind.com (Dean Graziosi and Tony Robbins) · BA in English, cum laude</span></p></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ IN THEIR WORDS ============ -->
-<section class="sec" aria-label="In their words">
-  <div class="wrap words">
-    <figure><blockquote>“Platte didn’t just help with my ideas. He created some that fit perfectly into what I do.”</blockquote><figcaption>Jason Stacy · Coach to Aryna Sabalenka</figcaption></figure>
-    <figure><blockquote>“Platte really nailed it, which is no small feat ’cause I handed him a bit of chaos.”</blockquote><figcaption>Jay Schwedelson · Stupider People Have Done It</figcaption></figure>
-    <figure><blockquote>“If you’re looking to write a book, call Platte.”</blockquote><figcaption>Luke Falk · Former NFL quarterback</figcaption></figure>
   </div>
 </section>
 

@@ -101,6 +101,7 @@ em{font-family:var(--serif);font-weight:300;font-style:italic;color:var(--glow)}
 .panel{grid-area:1/1;transition:opacity .6s ease .45s,transform .6s ease .45s}
 .panel:not(.on){opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
 .dm-copy h2,.dm-copy .h2like{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(2.3rem,4.4vw,3.8rem);letter-spacing:-.025em;line-height:1;margin-bottom:1.6rem;text-wrap:balance}
+.lede{color:var(--cream-soft);line-height:1.7;font-size:1.05rem;max-width:42ch;margin-bottom:2.2rem}
 p.dropcap{color:var(--cream-soft);line-height:1.7;font-size:1.03rem}
 p.dropcap::first-letter{font-family:var(--serif);font-weight:300;float:left;font-size:4.2em;line-height:.85;padding:.06em .08em 0 0;color:var(--glow)}
 .ledger{margin:1.9rem 0 2rem;border-top:1px solid var(--line-strong)}
@@ -118,7 +119,7 @@ p.dropcap::first-letter{font-family:var(--serif);font-weight:300;float:left;font
 
 /* ---------- the collection: a lamp follows the pointer ---------- */
 #work{position:relative;--lx:20%;--ly:30%}
-#work::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--lx) var(--ly),rgba(var(--lamp),.09),transparent 65%)}
+
 #work .wrap{position:relative}
 .head{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:2.6rem}
 .head h2{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(2.2rem,4.6vw,3.8rem);letter-spacing:-.025em;line-height:1}
@@ -127,7 +128,6 @@ p.dropcap::first-letter{font-family:var(--serif);font-weight:300;float:left;font
 .grid li{min-width:0;transition:opacity .45s,filter .45s}
 .grid img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px;box-shadow:0 30px 40px -26px rgba(0,0,0,.95);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 @media (hover:hover){
-  .grid:hover li{filter:brightness(.45) saturate(.6)}
   .grid li:hover{filter:none}
   .grid li:hover img{transform:translateY(-8px);box-shadow:0 40px 50px -26px rgba(0,0,0,.95),0 0 70px -12px rgba(var(--lamp),.28)}
 }
@@ -135,7 +135,7 @@ p.dropcap::first-letter{font-family:var(--serif);font-weight:300;float:left;font
 .grid .meta b{display:block;font-family:var(--serif);font-weight:400;font-size:.95rem}
 .grid .meta span{display:block;color:var(--cream-mute);font-size:.76rem}
 .grid .meta i{display:block;font-style:normal;font-family:var(--mono);font-size:.64rem;color:var(--glow);margin-top:.35rem;letter-spacing:.02em}
-.grid.collapsed li:nth-child(n+13){display:none}
+.grid.collapsed li:nth-child(n+7){display:none}
 .showall{margin-top:2.2rem;background:none;border:1px solid var(--line-strong);border-radius:999px;padding:.6rem 1.2rem;cursor:pointer;font-size:.9rem;transition:border-color .25s,background .25s}
 .showall:hover{border-color:var(--cream);background:rgba(239,232,216,.06)}
 @media (max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
