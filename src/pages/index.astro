@@ -12,18 +12,18 @@ const names = [
 // Cover-story thread: each exchange plays in turn (typing, their message, Platte's reply).
 // Jeff's is the real text message; the others are client testimonials from this site shown as messages.
 const threads = [
-  { from: 'Jeff Jackel · co-author', msg: 'Platte! We did it!! We’re #1 in all three categories!!!', reply: 'That’s awesome! Congrats!!' },
+  { top: true, from: 'Jeff Jackel · co-author', msg: 'Platte! We did it!! We’re #1 in all three categories!!!', reply: 'That’s awesome! Congrats!!' },
   { from: 'Lisa Nichols · Featured in The Secret', msg: 'One of the best-kept secrets in the highest demand.', reply: 'Lisa, you’re an absolute legend. Thank you!' },
-  { from: 'Jay Schwedelson · Stupider People Have Done It', msg: 'Platte really nailed it, which is no small feat ’cause I handed him a bit of chaos.', reply: 'Your hotel story may be one of the funniest things I’ve ever read!' },
+  { top: true, from: 'Jay Schwedelson · Stupider People Have Done It', msg: 'Platte really nailed it, which is no small feat ’cause I handed him a bit of chaos.', reply: 'Your hotel story may be one of the funniest things I’ve ever read!' },
   { from: 'Jason Stacy · Coach to Aryna Sabalenka', msg: 'Platte didn’t just help with my ideas. He created some that fit perfectly into what I do.', reply: 'Thank you, Jason.' },
   { from: 'Luke Falk · Former NFL quarterback', msg: 'If you’re looking to write a book, call Platte.', reply: 'Easy! Easy!' },
   { from: 'Todd Davis · Chief People Officer, FranklinCovey', msg: 'Every time I book a keynote from my book, I thank you!', reply: 'Todd, you’re simply one of the best humans I know.' },
 ];
 // The photo that fades in with each exchange (same order as `threads`).
 const photos = [
-  { img: 'platte-number-one', w: 1400, h: 1447, pos: '50% 30%', cut: true, alt: 'Platte F. Clark smiling and holding up one finger' },
+  { img: 'platte-number-one', w: 1400, h: 1447, pos: '50% 0%', cut: true, alt: 'Platte F. Clark smiling and holding up one finger' },
   { img: 'lisa-platte-houston', w: 1085, h: 1355, pos: '50% 30%', alt: 'Lisa Nichols on stage in Houston with her hand on Platte Clark’s shoulder' },
-  { img: 'platte-jay', w: 900, h: 1116, pos: '50% 30%', alt: 'Platte Clark with Jay Schwedelson holding Stupider People Have Done It' },
+  { img: 'platte-jay', w: 900, h: 1116, pos: '50% 0%', room: true, alt: 'Platte Clark with Jay Schwedelson holding Stupider People Have Done It' },
   { img: 'jason-platte', w: 1200, h: 1500, pos: '50% 40%', alt: 'Jason Stacy and Platte Clark' },
   { img: 'luke-falk-platte', w: 1200, h: 1600, pos: '50% 30%', alt: 'Luke Falk holding The Mind Strength Playbook beside Platte Clark' },
   // No photo of Todd with Platte yet: his jacket stands in.
@@ -87,10 +87,10 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
     <div class="dm-stage">
       <div class="dm-photos" id="photos">
         {photos.map((ph, k) => (
-          <img class={(k === 0 ? 'on ' : '') + (ph.cut ? 'cut' : '') + (ph.jacket ? 'jacket' : '')} src={`/images/${ph.img}.webp`} alt={ph.alt} aria-hidden={k === 0 ? undefined : 'true'} width={ph.w} height={ph.h} style={`object-position:${ph.pos}`} fetchpriority={k === 0 ? 'high' : undefined} loading={k < 2 ? 'eager' : 'lazy'} decoding="async">
+          <img class={(k === 0 ? 'on ' : '') + (ph.cut ? 'cut' : '') + (ph.jacket ? 'jacket' : '') + (ph.room ? ' room' : '')} src={`/images/${ph.img}.webp`} alt={ph.alt} aria-hidden={k === 0 ? undefined : 'true'} width={ph.w} height={ph.h} style={`object-position:${ph.pos}`} fetchpriority={k === 0 ? 'high' : undefined} loading={k < 2 ? 'eager' : 'lazy'} decoding="async">
         ))}
       </div>
-      <div class="thread" id="thread" role="group" aria-label="Messages from authors">
+      <div class="thread high" id="thread" role="group" aria-label="Messages from authors">
         <p class="from">Jeff Jackel · co-author</p>
         <p class="bubble in">Platte! We did it!! We’re #1 in all three categories!!!</p>
         <p class="bubble out">That’s awesome! Congrats!!</p>
