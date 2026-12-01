@@ -18,6 +18,30 @@ const threads = [
   { from: 'Jason Stacy · Coach to Aryna Sabalenka', msg: 'Platte didn’t just help with my ideas. He created some that fit perfectly into what I do.', reply: 'Thank you, Jason.' },
   { from: 'Luke Falk · Former NFL quarterback', msg: 'If you’re looking to write a book, call Platte.', reply: 'Thank you, Luke.' },
 ];
+// The right-hand column that goes with each exchange (same order as `threads`).
+// All copy is from the current site: book data, the old Lisa/Jason/Luke/NowShipping sections.
+const stories = [
+  { kicker: 'Cover story · #1 on Amazon', h: 'Number one,', em: 'three times over.',
+    body: 'Jay O’Brien and Jeff Jackel built Client Giant on the conviction that caring for customers is a profit strategy, not a soft skill. The book had to make that case to readers who measure everything. In launch week it took the top spot in three Amazon categories at once.',
+    rows: [['#1', 'Marketing', 'New Releases'], ['#1', 'Sales & Selling', 'New Releases'], ['#1', 'Customer Relations', 'Best Sellers']],
+    book: { img: 'daymakers', w: 307, h: 441, t: 'The Daymaker Difference', s: 'The Surprisingly Profitable Practice of Caring', who: 'Jay O’Brien & Jeff Jackel · Co-founders, Client Giant' } },
+  { kicker: 'On stage · Speak & Write, Houston', h: 'We needed a writer who was', em: 'phenomenal.',
+    body: '“We had a writer who was good. But we needed a writer who was phenomenal.” Lisa Nichols, a multiple bestselling author featured in The Secret and on Oprah, introducing Platte at Speak & Write in Houston.',
+    rows: [['TV', 'The Secret · Oprah', 'Featured'], ['’27', 'Becoming Unforgettable', 'Forthcoming'], ['S&S', 'Simon & Schuster', 'Publisher']],
+    book: { img: 'becoming-unforgettable', w: 307, h: 460, t: 'Becoming Unforgettable', s: 'The seven principles of earned influence', who: 'Lisa Nichols · Simon & Schuster' } },
+  { kicker: '#1 Bestseller · 2026', h: 'Handed a bit of chaos.', em: 'Nailed it.',
+    body: 'Schwedelson built one of the largest email-marketing voices on the internet without ever sounding like one. The book had to do the same on the page: direct, funny, generous, and structured so a reader can run with it the next morning.',
+    rows: [['#1', 'Bestseller', '2026'], ['Out', 'Wherever you buy books', 'Now']],
+    book: { img: 'stupider-people', w: 303, h: 460, t: 'Stupider People Have Done It', s: 'Marketing truths, career moves, and life advice for doers', who: 'Jay Schwedelson' } },
+  { kicker: 'Forthcoming · Matt Holt Books, 2026', h: 'Structure', em: 'and story.',
+    body: '“I didn’t want some academic quoting random research. Platte helped me find the balance between structure and story: a flow of me that could still connect with the reader, even without me standing there talking with them.”',
+    rows: [['WTA', 'Coach to Aryna Sabalenka', 'Performance'], ['’26', 'The Pressure Code', 'Forthcoming'], ['MH', 'Matt Holt Books', 'Publisher']],
+    book: { img: 'pressure-code', w: 309, h: 460, t: 'The Pressure Code', s: 'Performance coach to Aryna Sabalenka and the WTA tour', who: 'Jason Stacy' } },
+  { kicker: 'Sports · Mental performance', h: 'A framework that let', em: 'the book flow.',
+    body: '“Going in, I had no idea what the structure, rhythm, or sequencing should look like. Platte laid out a framework that let the book flow. I’ve received countless comments on how well-structured it is, and that’s entirely thanks to him.”',
+    rows: [['NFL', 'Former quarterback', 'Career'], ['Now', 'Mental-strength coach', 'Coaching']],
+    book: { img: 'mind-strength', w: 307, h: 460, t: 'The Mind Strength Playbook', s: 'Former NFL Quarterback · Mental-Strength Coach', who: 'Luke Falk' } },
+];
 const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 ---
 
@@ -78,23 +102,21 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
       <div class="thread-ctrl" id="thread-ctrl" hidden><span class="dots" aria-hidden="true"></span><button type="button" id="thread-pause" aria-pressed="false">Pause</button></div>
       <script type="application/json" id="thread-data" is:inline set:html={JSON.stringify(threads)}></script>
     </div>
-    <div class="dm-copy">
-      <p class="kicker"><span class="pulse" aria-hidden="true"></span>Cover story · #1 on Amazon</p>
-      <h2 id="story-h">Number one, <em>three times over.</em></h2>
-      <p class="dropcap">Jay O’Brien and Jeff Jackel built Client Giant on the conviction that caring for customers is a profit strategy, not a soft skill. The book had to make that case to readers who measure everything. In launch week it took the top spot in three Amazon categories at once.</p>
-      <ol class="ledger" aria-label="Amazon rankings at launch">
-        <li><span class="no">#1</span><span class="cat">Marketing</span><span class="lst">New Releases</span></li>
-        <li><span class="no">#1</span><span class="cat">Sales &amp; Selling</span><span class="lst">New Releases</span></li>
-        <li><span class="no">#1</span><span class="cat">Customer Relations</span><span class="lst">Best Sellers</span></li>
-      </ol>
-      <div class="bookline">
-        <img src="/images/covers/daymakers.webp" alt="The Daymaker Difference book cover" width="307" height="441" loading="lazy">
-        <div>
-          <p class="t">The Daymaker Difference</p>
-          <p class="s">The Surprisingly Profitable Practice of Caring</p>
-          <p class="w">Jay O’Brien &amp; Jeff Jackel · Co-founders, Client Giant</p>
-        </div>
-      </div>
+    <div class="dm-copy" id="stories">
+      {stories.map((st, k) => (
+        <article class={k === 0 ? 'panel on' : 'panel'} aria-hidden={k === 0 ? undefined : 'true'} data-i={k}>
+          <p class="kicker"><span class="pulse" aria-hidden="true"></span>{st.kicker}</p>
+          {k === 0 ? <h2 id="story-h">{st.h} <em>{st.em}</em></h2> : <h3 class="h2like">{st.h} <em>{st.em}</em></h3>}
+          <p class="dropcap">{st.body}</p>
+          <ol class="ledger">
+            {st.rows.map(r => <li><span class="no">{r[0]}</span><span class="cat">{r[1]}</span><span class="lst">{r[2]}</span></li>)}
+          </ol>
+          <div class="bookline">
+            <img src={`/images/covers/${st.book.img}.webp`} alt={`${st.book.t} book cover`} width={st.book.w} height={st.book.h} loading="lazy">
+            <div><p class="t">{st.book.t}</p><p class="s">{st.book.s}</p><p class="w">{st.book.who}</p></div>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

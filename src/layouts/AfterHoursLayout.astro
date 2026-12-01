@@ -60,6 +60,7 @@ const {
   const th = document.getElementById('thread'), data = document.getElementById('thread-data');
   if (th && data && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const T = JSON.parse(data.textContent), ctrl = document.getElementById('thread-ctrl'), pb = document.getElementById('thread-pause');
+    const panels = [...document.querySelectorAll('#stories .panel')];
     const dots = ctrl.querySelector('.dots'); T.forEach(() => dots.appendChild(document.createElement('span')));
     ctrl.hidden = false; th.classList.add('js');
     let i = 0, paused = false, hold = false, seen = false, timer = null, step = 0;
@@ -67,11 +68,12 @@ const {
     const typing = me => { const t = el('span', 'typing' + (me ? ' me' : '')); t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i><i></i><i></i>'; return t; };
     // Each step: [delay before running it, action]
     const steps = [
-      [0,    () => { th.classList.remove('leaving'); th.replaceChildren(el('p', 'from', T[i].from), typing(false)); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); }],
+      [0,    () => { th.classList.remove('leaving'); th.replaceChildren(el('p', 'from', T[i].from), typing(false)); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+        panels.forEach((pn, k) => { const on = k === i; pn.classList.toggle('on', on); if (on) pn.removeAttribute('aria-hidden'); else pn.setAttribute('aria-hidden', 'true'); }); }],
       [1300, () => { th.lastChild.replaceWith(el('p', 'bubble in', T[i].msg)); }],
       [1500, () => { th.appendChild(typing(true)); }],
       [1100, () => { th.lastChild.replaceWith(el('p', 'bubble out', T[i].reply)); }],
-      [4200, () => { th.classList.add('leaving'); }],
+      [6500, () => { th.classList.add('leaving'); }],
       [600,  () => { i = (i + 1) % T.length; step = -1; }],
     ];
     const running = () => !paused && !hold && seen && !document.hidden;
@@ -82,7 +84,7 @@ const {
     // Jeff's exchange is already on screen: start by holding it, then move on.
     step = 4; dots.children[0].classList.add('on');
     pb.addEventListener('click', () => { paused = !paused; pb.setAttribute('aria-pressed', String(paused)); pb.textContent = paused ? 'Play' : 'Pause'; resume(); });
-    const stage = th.parentElement;
+    const stage = th.closest('.spread');
     stage.addEventListener('mouseenter', () => { hold = true; clearTimeout(timer); });
     stage.addEventListener('mouseleave', () => { hold = false; resume(); });
     document.addEventListener('visibilitychange', resume);
