@@ -2,16 +2,28 @@
   command = "npm run build"
   publish = "dist"
 
-# /publishers retired → /partners
+# /partners and /publishers retired → home
+[[redirects]]
+  from = "/partners"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/partners/"
+  to = "/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/publishers"
-  to = "/partners/"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/publishers/"
-  to = "/partners/"
+  to = "/"
   status = 301
   force = true
 
