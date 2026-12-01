@@ -106,7 +106,6 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
       <div class="dm-copy" id="panels">
         {stories.map((st, k) => (
           <article class={k === 0 ? 'panel on' : 'panel'} aria-hidden={k === 0 ? undefined : 'true'}>
-            <p class={st.ghost.length > 5 ? "pghost long" : "pghost"} aria-hidden="true">{st.ghost}</p>
             <p class="kicker">{st.kicker}</p>
             {k === 0 ? <h2 class="h2">{st.h} <span class="turn">{st.em}</span></h2> : <h3 class="h2">{st.h} <span class="turn">{st.em}</span></h3>}
             <ol class="ledger">
@@ -124,7 +123,7 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 </section>
 
 <!-- ============ 03 · THE COLLECTION ============ -->
-<section class="section" id="work" aria-labelledby="work-h">
+<section class="section dark" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="coll-head"><h2 class="h2" id="work-h">The <span class="turn">collection</span></h2><p>{books.length} titles · leadership, sales, performance, memoir</p></div>
     <ul class="coll" id="books">
@@ -144,7 +143,7 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
       <h2 class="h2" id="team-h">The two people you meet are <span class="turn">the two who write with you.</span></h2>
       <p class="mast-p">Every Straw Dogs book is written end to end by the same two people. No hand-off, no subcontractor in another time zone.</p>
       <div class="names-list">
-        <div class="who" tabindex="0"><img src="/images/platte-studio.webp" alt="" width="1400" height="1120" loading="lazy"><p><b>Platte F. Clark</b><span>Founder · credited screenwriter, Lionsgate · Bad Unicorn trilogy, Simon &amp; Schuster · three decades of curriculum for FranklinCovey and VitalSmarts · WGA · MS in English and instructional design · BS in philosophy, <i>cum laude</i></span></p></div>
+        <div class="who" tabindex="0"><img src="/images/platte-studio.webp" alt="" width="1400" height="1120" loading="lazy"><p><b>Platte F. Clark</b><span>Founder · credited screenwriter, Lionsgate · Bad Unicorn trilogy, Simon &amp; Schuster · three decades of curriculum for FranklinCovey and VitalSmarts · WGA · MS English/Instructional Design · BS Philosophy, <i>cum laude</i></span></p></div>
         <div class="who kc" tabindex="0"><img src="/images/kennidy.webp" alt="" width="560" height="560" loading="lazy"><p><b>Kennidy Clark</b><span>Ghostwriter · instructional design · copywriting and scriptwriting · BA in English, <i>cum laude</i></span></p></div>
       </div>
     </div>
@@ -152,7 +151,7 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 </section>
 
 <!-- ============ START HERE: free tools ============ -->
-<section class="section free" id="start" aria-labelledby="free-h">
+<section class="section free dark" id="start" aria-labelledby="free-h">
   <div class="wrap">
     <div class="free-head">
       <h2 class="h2" id="free-h">Start here. <span class="turn">Start free.</span></h2>
