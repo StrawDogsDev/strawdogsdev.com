@@ -2,61 +2,6 @@
 import AfterHoursLayout from '../layouts/AfterHoursLayout.astro';
 import books from '../data/books.json';
 
-// The name ticker. `house` = a publisher, studio or institution (set in italic serif).
-const names = [
-  { n: 'Lisa Nichols' }, { n: 'John Morgan' }, { n: 'Jay Schwedelson' }, { n: 'FranklinCovey', house: true },
-  { n: 'Jason Stacy' }, { n: 'Luke Falk' }, { n: 'Simon & Schuster', house: true }, { n: 'Anne Chow' },
-  { n: 'Jay O’Brien' }, { n: 'Lionsgate', house: true }, { n: 'Nabeela Elsayed' }, { n: 'Jenn Drummond' },
-  { n: 'HarperCollins Leadership', house: true }, { n: 'Jeff Burningham' }, { n: 'Scott Jeffrey Miller' }, { n: 'Matt Holt Books', house: true },
-];
-// Cover-story thread: each exchange plays in turn (typing, their message, Platte's reply).
-// Jeff's is the real text message; the others are client testimonials from this site shown as messages.
-const threads = [
-  { from: 'Jeff Jackel · co-author', msg: 'Platte! We did it!! We’re #1 in all three categories!!!', reply: 'That’s awesome! Congrats!!' },
-  { from: 'Lisa Nichols · Featured in The Secret', msg: 'One of the best-kept secrets in the highest demand.', reply: 'Lisa, you’re an absolute legend. Thank you!' },
-  { from: 'Jay Schwedelson · Stupider People Have Done It', msg: 'Platte really nailed it, which is no small feat ’cause I handed him a bit of chaos.', reply: 'Your hotel story may be one of the funniest things I’ve ever read!' },
-  { from: 'Jason Stacy · Coach to Aryna Sabalenka', msg: 'Platte didn’t just help with my ideas. He created some that fit perfectly into what I do.', reply: 'Thank you, Jason.' },
-  { from: 'Luke Falk · Former NFL quarterback', msg: 'If you’re looking to write a book, call Platte.', reply: 'Easy! Easy!' },
-  { from: 'Todd Davis · Chief People Officer, FranklinCovey', msg: 'Every time I book a keynote from my book, I thank you!', reply: 'Todd, you’re simply one of the best humans I know.' },
-];
-// The photo that fades in with each exchange (same order as `threads`).
-const photos = [
-  { img: 'platte-number-one-full', w: 1180, h: 1475, pos: '50% 100%', alt: 'Platte F. Clark smiling and holding up one finger' },
-  { img: 'lisa-platte-houston', w: 1085, h: 1355, pos: '50% 30%', alt: 'Lisa Nichols on stage in Houston with her hand on Platte Clark’s shoulder' },
-  { img: 'platte-jay', w: 900, h: 1116, pos: '50% 20%', alt: 'Platte Clark with Jay Schwedelson holding Stupider People Have Done It' },
-  { img: 'jason-platte', w: 1200, h: 1500, pos: '50% 40%', alt: 'Jason Stacy and Platte Clark' },
-  { img: 'luke-falk-platte', w: 1200, h: 1600, pos: '50% 30%', alt: 'Luke Falk holding The Mind Strength Playbook beside Platte Clark' },
-  // Todd's own headshot (no photo of him with Platte yet).
-  { img: 'todd-davis', w: 980, h: 1174, pos: '45% 20%', alt: 'Todd Davis' },
-];
-// The right-hand column that goes with each exchange (same order as `threads`).
-// All copy is from the current site: book data, the old Lisa/Jason/Luke/NowShipping sections.
-const stories = [
-  { kicker: 'Cover story · #1 on Amazon', h: 'Number one,', em: 'three times over.',
-    body: 'Jay O’Brien and Jeff Jackel built Client Giant on the conviction that caring for customers is a profit strategy, not a soft skill. The book had to make that case to readers who measure everything. In launch week it took the top spot in three Amazon categories at once.',
-    rows: [['#1', 'Marketing', 'New Releases'], ['#1', 'Sales & Selling', 'New Releases'], ['#1', 'Customer Relations', 'Best Sellers']],
-    book: { img: 'daymakers', w: 307, h: 441, t: 'The Daymaker Difference', s: 'The Surprisingly Profitable Practice of Caring', who: 'Jay O’Brien & Jeff Jackel · Co-founders, Client Giant' } },
-  { kicker: 'On stage · Speak & Write, Houston', h: 'We needed a writer who was', em: 'phenomenal.',
-    body: '“We had a writer who was good. But we needed a writer who was phenomenal.” Lisa Nichols, a multiple bestselling author featured in The Secret and on Oprah, introducing Platte at Speak & Write in Houston.',
-    rows: [['TV', 'The Secret · Oprah', 'Featured'], ['’27', 'Becoming Unforgettable', 'Forthcoming'], ['S&S', 'Simon & Schuster', 'Publisher']],
-    book: { img: 'becoming-unforgettable', w: 307, h: 460, t: 'Becoming Unforgettable', s: 'The seven principles of earned influence', who: 'Lisa Nichols · Simon & Schuster' } },
-  { kicker: '#1 Bestseller · 2026', h: 'Handed a bit of chaos.', em: 'Nailed it.',
-    body: 'Schwedelson built one of the largest email-marketing voices on the internet without ever sounding like one. The book had to do the same on the page: direct, funny, generous, and structured so a reader can run with it the next morning.',
-    rows: [['#1', 'Bestseller', '2026'], ['Out', 'Wherever you buy books', 'Now']],
-    book: { img: 'stupider-people', w: 303, h: 460, t: 'Stupider People Have Done It', s: 'Marketing truths, career moves, and life advice for doers', who: 'Jay Schwedelson' } },
-  { kicker: 'Forthcoming · Matt Holt Books, 2026', h: 'Structure', em: 'and story.',
-    body: '“I didn’t want some academic quoting random research. Platte helped me find the balance between structure and story: a flow of me that could still connect with the reader, even without me standing there talking with them.”',
-    rows: [['WTA', 'Coach to Aryna Sabalenka', 'Performance'], ['’26', 'The Pressure Code', 'Forthcoming'], ['MH', 'Matt Holt Books', 'Publisher']],
-    book: { img: 'pressure-code', w: 309, h: 460, t: 'The Pressure Code', s: 'Performance coach to Aryna Sabalenka and the WTA tour', who: 'Jason Stacy' } },
-  { kicker: 'Sports · Mental performance', h: 'A framework that let', em: 'the book flow.',
-    body: '“Going in, I had no idea what the structure, rhythm, or sequencing should look like. Platte laid out a framework that let the book flow. I’ve received countless comments on how well-structured it is, and that’s entirely thanks to him.”',
-    rows: [['NFL', 'Former quarterback', 'Career'], ['Now', 'Mental-strength coach', 'Coaching']],
-    book: { img: 'mind-strength', w: 307, h: 460, t: 'The Mind Strength Playbook', s: 'Former NFL Quarterback · Mental-Strength Coach', who: 'Luke Falk' } },
-  { kicker: 'FranklinCovey · Keynotes', h: 'The book', em: 'books the stage.',
-    body: 'Todd Davis is Chief People Officer at FranklinCovey. Get Better sets out fifteen practices for building relationships at work, and it is the book that keeps bringing him keynote invitations. He is also a co-author of Everyone Deserves a Great Manager.',
-    rows: [['FC', 'FranklinCovey', 'Publisher'], ['15', 'Practices for relationships at work', 'Get Better'], ['+1', 'Everyone Deserves a Great Manager', 'Co-author']],
-    book: { img: 'get-better', w: 302, h: 460, t: 'Get Better', s: 'Fifteen practices for relationships at work', who: 'Todd Davis · Chief People Officer, FranklinCovey' } },
-];
 const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 ---
 
@@ -80,42 +25,20 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 
 <main id="main">
 
-<!-- ============ OPENING: the conversation, one author at a time ============ -->
-<section class="story" aria-labelledby="story-h">
-  <h1 class="wrap h1">Straw Dogs Development <span aria-hidden="true">·</span> Ghostwriting for speakers, founders and experts</h1>
-  <div class="wrap spread">
-    <div class="dm-stage">
-      <div class="dm-photos" id="photos">
-        {photos.map((ph, k) => (
-          <img class={(k === 0 ? 'on ' : '') + (ph.cut ? 'cut' : '') + (ph.jacket ? 'jacket' : '') + (ph.room ? ' room' : '')} src={`/images/${ph.img}.webp`} alt={ph.alt} aria-hidden={k === 0 ? undefined : 'true'} width={ph.w} height={ph.h} style={`object-position:${ph.pos}`} fetchpriority={k === 0 ? 'high' : undefined} loading={k < 2 ? 'eager' : 'lazy'} decoding="async">
-        ))}
-      </div>
-      <div class="thread" id="thread" role="group" aria-label="Messages from authors">
-        <p class="from">Jeff Jackel · co-author</p>
-        <p class="bubble in">Platte! We did it!! We’re #1 in all three categories!!!</p>
-        <p class="bubble out">That’s awesome! Congrats!!</p>
-      </div>
-      <div class="thread-ctrl" id="thread-ctrl" hidden><span class="dots" aria-hidden="true"></span><button type="button" id="thread-pause" aria-pressed="false">Pause</button></div>
-      <script type="application/json" id="thread-data" is:inline set:html={JSON.stringify(threads)}></script>
-    </div>
-    <div class="dm-copy" id="stories">
-      {stories.map((st, k) => (
-        <article class={k === 0 ? 'panel on' : 'panel'} aria-hidden={k === 0 ? undefined : 'true'} data-i={k}>
-          <p class="kicker">{st.kicker}</p>
-          {k === 0 ? <h2 id="story-h">{st.h} <em>{st.em}</em></h2> : <h3 class="h2like">{st.h} <em>{st.em}</em></h3>}
-          <p class="lede">{st.body}</p>
-          <div class="bookline">
-            <img src={`/images/covers/${st.book.img}.webp`} alt={`${st.book.t} book cover`} width={st.book.w} height={st.book.h} loading="lazy">
-            <div><p class="t">{st.book.t}</p><p class="s">{st.book.s}</p><p class="w">{st.book.who}</p></div>
-          </div>
-        </article>
-      ))}
-    </div>
+<!-- ============ OPENING: Lisa's line, still ============ -->
+<section class="hero" aria-labelledby="hero-q">
+  <div class="hero-photo">
+    <img src="/images/lisa-platte-houston.webp" alt="Lisa Nichols on stage in Houston with her hand on Platte Clark’s shoulder" width="1085" height="1355" fetchpriority="high">
+  </div>
+  <div class="wrap hero-copy">
+    <blockquote class="quote" id="hero-q">“We had a writer who was good. But we needed a writer who was <em>phenomenal.</em>”</blockquote>
+    <p class="cite"><b>Lisa Nichols</b> · Featured in <i>The Secret</i> and on Oprah · Speak &amp; Write, Houston</p>
+    <h1 class="h1">Straw Dogs Development <span aria-hidden="true">·</span> Ghostwriting for speakers, founders and experts</h1>
   </div>
 </section>
 
 <!-- ============ THE SHELF ============ -->
-<section class="sec" id="work" style="padding-top:0" aria-labelledby="work-h">
+<section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="head"><h2 id="work-h">The <em>collection</em></h2><p>{books.length} titles · leadership, sales, performance, memoir</p></div>
     <ul class="grid" id="books">
@@ -137,22 +60,10 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
       <h2 id="team-h">The two people you meet are <em>the two who write it.</em></h2>
       <p>Every Straw Dogs book is written end to end by the same two people. No hand-off, no subcontractor in another time zone.</p>
       <div class="names-list">
-        <div><img src="/images/platte-studio.webp" alt="" width="1400" height="1120" loading="lazy"><p><b>Platte F. Clark</b><span>Founder · credited screenwriter, Lionsgate · Bad Unicorn trilogy, Simon &amp; Schuster · three decades of curriculum for FranklinCovey and VitalSmarts · WGA</span></p></div>
-        <div class="kc" tabindex="0"><img src="/images/kennidy.webp" alt="" width="560" height="560" loading="lazy"><p><b>Kennidy Clark</b><span>Senior writer · primary ghostwriter on multiple author projects · instructional design, analysis, copywriting and scriptwriting for Mastermind.com (Dean Graziosi and Tony Robbins) · BA in English, cum laude</span></p></div>
+        <div class="who" tabindex="0"><img src="/images/platte-studio.webp" alt="" width="1400" height="1120" loading="lazy"><p><b>Platte F. Clark</b><span>Founder · credited screenwriter, Lionsgate · Bad Unicorn trilogy, Simon &amp; Schuster · three decades of curriculum for FranklinCovey and VitalSmarts · WGA</span></p></div>
+        <div class="who kc" tabindex="0"><img src="/images/kennidy.webp" alt="" width="560" height="560" loading="lazy"><p><b>Kennidy Clark</b><span>Ghostwriter · instructional design · copywriting and scriptwriting · BA in English, <i>cum laude</i></span></p></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ HOW IT WORKS ============ -->
-<section class="sec" style="padding-top:0" aria-label="How it works">
-  <div class="wrap">
-    <dl class="terms">
-      <div><dt>Scope</dt><dd>Blueprint only, thought partnership, or the full ghostwrite.</dd></div>
-      <div><dt>After the book</dt><dd>Jacket copy, keynote excerpts, courses and curriculum.</dd></div>
-      <div><dt>Billing</dt><dd>Hourly, invoiced weekly. You see what we did and what’s next.</dd></div>
-      <div><dt>Time</dt><dd>Three months to eighteen. Publisher deadlines met.</dd></div>
-    </dl>
   </div>
 </section>
 

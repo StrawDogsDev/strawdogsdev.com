@@ -49,49 +49,6 @@ const {
     <slot />
     <script is:inline>
 (() => {
-  // Name ticker: pause/play button; hover and focus also pause (CSS). Static under reduced motion (CSS).
-  const mq = document.getElementById('names'), pb = document.getElementById('names-pause');
-  if (pb) pb.addEventListener('click', () => {
-    const p = mq.classList.toggle('paused');
-    pb.setAttribute('aria-pressed', String(p)); pb.textContent = p ? 'Play' : 'Pause';
-  });
-
-  // Cover-story thread: plays each exchange in turn. Static (Jeff's text) without JS or with reduced motion.
-  const th = document.getElementById('thread'), data = document.getElementById('thread-data');
-  if (th && data && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const T = JSON.parse(data.textContent), ctrl = document.getElementById('thread-ctrl'), pb = document.getElementById('thread-pause');
-    const panels = [...document.querySelectorAll('#stories .panel, #photos img')];
-    const dots = ctrl.querySelector('.dots'); T.forEach(() => dots.appendChild(document.createElement('span')));
-    ctrl.hidden = false; th.classList.add('js');
-    let i = 0, paused = false, hold = false, seen = false, timer = null, step = 0;
-    const el = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; if (txt) e.textContent = txt; return e; };
-    const typing = me => { const t = el('span', 'typing' + (me ? ' me' : '')); t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i><i></i><i></i>'; return t; };
-    // Each step: [delay before running it, action]
-    const steps = [
-      [0,    () => { th.classList.remove('leaving'); th.classList.toggle('high', !!T[i].top); th.replaceChildren(el('p', 'from', T[i].from), typing(false)); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
-        panels.forEach(pn => { const on = pn.parentNode.children[i] === pn; pn.classList.toggle('on', on); if (on) pn.removeAttribute('aria-hidden'); else pn.setAttribute('aria-hidden', 'true'); }); }],
-      [1300, () => { th.lastChild.replaceWith(el('p', 'bubble in', T[i].msg)); }],
-      [1500, () => { th.appendChild(typing(true)); }],
-      [1100, () => { th.lastChild.replaceWith(el('p', 'bubble out', T[i].reply)); }],
-      [6500, () => { th.classList.add('leaving'); }],
-      [600,  () => { i = (i + 1) % T.length; step = -1; }],
-    ];
-    const running = () => !paused && !hold && seen && !document.hidden;
-    const tick = () => { clearTimeout(timer); if (!running()) return;
-      const [, act] = steps[step]; act(); step++; if (step >= steps.length) step = 0;
-      timer = setTimeout(tick, steps[step][0]); };
-    const resume = () => { clearTimeout(timer); if (running()) timer = setTimeout(tick, steps[step][0] || 400); };
-    // Jeff's exchange is already on screen: start by holding it, then move on.
-    step = 4; dots.children[0].classList.add('on');
-    pb.addEventListener('click', () => { paused = !paused; pb.setAttribute('aria-pressed', String(paused)); pb.textContent = paused ? 'Play' : 'Pause'; resume(); });
-    const stage = th.closest('.spread');
-    stage.addEventListener('mouseenter', () => { hold = true; clearTimeout(timer); });
-    stage.addEventListener('mouseleave', () => { hold = false; resume(); });
-    document.addEventListener('visibilitychange', resume);
-    new IntersectionObserver(es => { seen = es[0].isIntersecting; resume(); }, { threshold: .4 }).observe(stage);
-  }
-
-
   // Shelf: first 12 jackets, the rest behind a toggle.
   const grid = document.getElementById('books'), all = document.getElementById('showall');
   if (grid && all) {
