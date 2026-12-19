@@ -62,7 +62,7 @@ const featuredAward = {
         </div>
       </div>
 
-      <!-- Row 2: Tony Robbins (stat left, photo right) -->
+      <!-- Row 2: curriculum (stat) -->
       <div class="card stat featured-stat featured-stat--curriculum">
         <p class="stat-fig display">{featuredCurriculum.figure}</p>
         <div>
@@ -70,14 +70,6 @@ const featuredAward = {
           <p class="stat-note">{featuredCurriculum.note}</p>
         </div>
       </div>
-
-      <figure class="photo-cell photo-cell--tony">
-        <img class="photo-main" src="/images/PandT.png" alt="Platte F. Clark with Tony Robbins" loading="lazy" />
-        <figcaption>
-          <span class="caption-label">Learning From and Working With the Best</span>
-          With <em>Tony Robbins</em>
-        </figcaption>
-      </figure>
 
       <!-- Row 3: Original novels (photo left, stat right) -->
       <figure class="photo-cell photo-cell--books">
@@ -238,9 +230,7 @@ const featuredAward = {
   .photo-cell--lionsgate figcaption { max-width: 52%; }
   .featured-stat--lionsgate { grid-column: 2; grid-row: 1; }
 
-  /* ── Row 2: Tony ──────────────────────────────── */
-  .photo-cell--tony { grid-column: 2; grid-row: 2; aspect-ratio: 1 / 1; }
-  .photo-cell--tony .photo-main { object-position: center center; }
+  /* ── Row 2 ───────────────────────────────────── */
   .featured-stat--curriculum { grid-column: 1; grid-row: 2; }
 
   /* ── Row 3: Books ↔ 250K copies ───────────────── */
@@ -290,19 +280,17 @@ const featuredAward = {
   /* ── Responsive ───────────────────────────────── */
   @media (max-width: 860px) {
     .track-bento { grid-template-columns: 1fr; }
-    .photo-cell--lionsgate, .photo-cell--tony, .photo-cell--books,
+    .photo-cell--lionsgate, .photo-cell--books,
     .photo-cell--jay, .photo-cell--trusted, .photo-cell--dallas,
     .featured-stat--lionsgate, .featured-stat--curriculum,
     .featured-stat--copies, .featured-stat--bestseller,
     .featured-stat--trusted, .featured-stat--award { grid-column: 1; grid-row: auto; }
-    .photo-cell--tony { aspect-ratio: 4 / 3; }
     .photo-cell--books { aspect-ratio: 3 / 2; }
     .photo-cell--jay { aspect-ratio: 4 / 3; }
 
     /* Photo always leads its stat on mobile */
     .photo-cell--lionsgate    { order: 1; }
     .featured-stat--lionsgate { order: 2; }
-    .photo-cell--tony         { order: 3; }
     .featured-stat--curriculum{ order: 4; }
     .photo-cell--books        { order: 5; }
     .featured-stat--copies    { order: 6; }
