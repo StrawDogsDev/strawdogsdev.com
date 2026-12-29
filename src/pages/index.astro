@@ -37,7 +37,7 @@ const spine: Record<string, { bg: string; fg: string; t?: string; w: number; h: 
   'carbon-based-learning': { bg: '#216085', fg: '#ffffff', t: 'cond', w: 10, h: 98 },
   'master-mentors-2': { bg: '#ffffff', fg: '#3c8a2b', t: 'wide', w: 10, h: 94 },
   'inherited-machine': { bg: '#dcd3bf', fg: '#1d1d1d', t: 'serif', w: 9, h: 92 },
-  'stay-dangerous': { bg: '#2c2c2c', fg: '#f8f4ec', t: 'serif', w: 8, h: 90 },
+  'staying-dangerous': { bg: '#c51f26', fg: '#ffffff', t: 'cond', w: 10, h: 96 },
 };
 const shelf = Object.keys(spine).map(k => { const b = books.find(x => x.img === k)!; return { ...b, ...spine[k], ar: b.w / b.h }; });
 // Spines carry surnames, as printed ones do.
