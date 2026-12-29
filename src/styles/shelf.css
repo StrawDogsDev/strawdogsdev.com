@@ -131,11 +131,9 @@ h2 { font-weight:760; font-stretch:92%; font-size:clamp(2.1rem,4.4vw,4.4rem); li
 /* The form's first question is the headline. */
 .intro { background:#111; color:#fff; padding:clamp(56px,8vw,120px) var(--pad) clamp(56px,7vw,104px); }
 .intro h2 { font-size:clamp(3rem,9.4vw,9.5rem); font-stretch:78%; font-weight:850; line-height:.92; }
-.intro h2 label { cursor:text; }
 .intro input, .intro textarea { width:100%; font:inherit; color:#fff; background:none; border:0; border-bottom:3px solid #fff; border-radius:0; padding:.35rem 0; }
 .intro input:focus-visible, .intro textarea:focus-visible { outline:none; border-bottom-color:#fff301; }
 .intro ::placeholder { color:#9a9a9a; opacity:1; }
-.intro .who { font-size:clamp(1.5rem,3vw,2.6rem); font-weight:600; margin-top:1.4rem; }
 .intro .rest { display:grid; grid-template-columns:1fr 1fr; gap:2rem clamp(1.5rem,5vw,5rem); margin-top:2.75rem; }
 .intro .rest label { font-weight:700; }
 .intro .rest .wide { grid-column:1/-1; }
