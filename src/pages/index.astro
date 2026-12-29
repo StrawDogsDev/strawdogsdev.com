@@ -1,238 +1,220 @@
 ---
-import CoverLayout from '../layouts/CoverLayout.astro';
+import ShelfLayout from '../layouts/ShelfLayout.astro';
 import books from '../data/books.json';
 
-// Cover story thread: each exchange plays in turn (typing, their message, Platte's reply).
-// Jeff's is the real text message; the others are client testimonials from this site shown as messages.
-const threads = [
-  { from: 'Jeff Jackel · co-author', msg: 'Platte! We did it!! We’re #1 in all three categories!!!', reply: 'That’s awesome! Congrats!!' },
-  { from: 'Lisa Nichols · Featured in The Secret', msg: 'One of the best-kept secrets in the highest demand.', reply: 'Lisa, you’re an absolute legend. Thank you!' },
-  { from: 'Jay Schwedelson · Stupider People Have Done It', msg: 'Platte really nailed it, which is no small feat ’cause I handed him a bit of chaos.', reply: 'Your hotel story may be one of the funniest things I’ve ever read!' },
-  { from: 'Jason Stacy · Coach to Aryna Sabalenka', msg: 'Platte didn’t just help with my ideas. He created some that fit perfectly into what I do.', reply: 'Thank you, Jason.' },
-  { from: 'Luke Falk · Former NFL quarterback', msg: 'If you’re looking to write a book, call Platte.', reply: 'Easy! Easy!' },
-  { from: 'Todd Davis · Chief People Officer, FranklinCovey', msg: 'Every time I book a keynote from my book, I thank you!', reply: 'Todd, you’re one of the best humans I know.' },
-];
-// The right-hand column for each exchange (same order as `threads`): soft name, headline, stats, book.
-const stories = [
-  { ghost: 'Jay & Jeff', kicker: 'Cover story · #1 on Amazon', h: 'Number one,', em: 'three times over.',
-    rows: [['#1', 'Marketing', 'New Releases'], ['#1', 'Sales & Selling', 'New Releases'], ['#1', 'Customer Relations', 'Best Sellers']],
-    book: { img: 'daymakers', w: 307, h: 441, t: 'The Daymaker Difference', s: 'The Surprisingly Profitable Practice of Caring', who: 'Jay O’Brien & Jeff Jackel · Co-founders, Client Giant' } },
-  { ghost: 'Lisa', kicker: 'On stage · Speak & Write, Houston', h: 'We needed a writer who was', em: 'phenomenal.',
-    rows: [['TV', 'The Secret · Oprah', 'Featured'], ['’27', 'Becoming Unforgettable', 'Forthcoming'], ['S&S', 'Simon & Schuster', 'Publisher']],
-    book: { img: 'becoming-unforgettable', w: 305, h: 460, t: 'Becoming Unforgettable', s: 'The seven principles of earned influence', who: 'Lisa Nichols · Simon & Schuster' } },
-  { ghost: 'Jay', kicker: '#1 Bestseller · 2026', h: 'Handed a bit of chaos.', em: 'Nailed it.',
-    rows: [['#1', 'Bestseller', '2026'], ['Out', 'Wherever you buy books', 'Now']],
-    book: { img: 'stupider-people', w: 303, h: 460, t: 'Stupider People Have Done It', s: 'Marketing truths, career moves, and life advice for doers', who: 'Jay Schwedelson' } },
-  { ghost: 'Jason', kicker: 'Out now · Matt Holt Books, 2026', h: 'Structure', em: 'and story.',
-    rows: [['WTA', 'Coach to Aryna Sabalenka', 'Performance'], ['Out', 'The Pressure Code', 'Now'], ['MH', 'Matt Holt Books', 'Publisher']],
-    book: { img: 'pressure-code', w: 309, h: 460, t: 'The Pressure Code', s: 'Performance coach to Aryna Sabalenka and the WTA tour', who: 'Jason Stacy' } },
-  { ghost: 'Luke', kicker: 'Sports · Mental performance', h: 'A framework that let', em: 'the book flow.',
-    rows: [['NFL', 'Former quarterback', 'Career'], ['Now', 'Mental-strength coach', 'Coaching']],
-    book: { img: 'mind-strength', w: 307, h: 460, t: 'The Mind Strength Playbook', s: 'Former NFL Quarterback · Mental-Strength Coach', who: 'Luke Falk' } },
-  { ghost: 'Todd', kicker: 'FranklinCovey · Keynotes', h: 'The book', em: 'books the stage.',
-    rows: [['FC', 'FranklinCovey', 'Publisher'], ['15', 'Practices for relationships at work', 'Get Better'], ['+1', 'Everyone Deserves a Great Manager', 'Co-author']],
-    book: { img: 'get-better', w: 302, h: 460, t: 'Get Better', s: 'Fifteen practices for relationships at work', who: 'Todd Davis · Chief People Officer, FranklinCovey' } },
-];
+// Spine colours sampled from each cover. t = type treatment, w = thickness, h = height %.
+const spine: Record<string, { bg: string; fg: string; t?: string; w: number; h: number }> = {
+  'management-mess': { bg: '#024577', fg: '#ffffff', t: 'cond', w: 9, h: 90 },
+  'master-mentors': { bg: '#ffffff', fg: '#222222', t: 'wide', w: 10, h: 94 },
+  'leading-loyalty': { bg: '#e7791a', fg: '#000000', t: 'cond', w: 10, h: 97 },
+  'entrepreneurs-paradox': { bg: '#cfe0e4', fg: '#2b4a55', t: 'light', w: 9, h: 90 },
+  'loose-cannons': { bg: '#232627', fg: '#efeff0', t: 'serif', w: 11, h: 98 },
+  'line-maker': { bg: '#3ec7f4', fg: '#10222a', t: 'cond', w: 9, h: 91 },
+  'last-book': { bg: '#ffffff', fg: '#b3201c', t: 'cond', w: 12, h: 96 },
+  'parenting-wrong-turns': { bg: '#5d55a3', fg: '#ffffff', t: 'cond', w: 9, h: 90 },
+  'career-on-course': { bg: '#fccd14', fg: '#1c1c1c', t: 'wide', w: 8, h: 94 },
+  'change': { bg: '#233d52', fg: '#ffffff', w: 9, h: 88 },
+  'stupider-people': { bg: '#e8392a', fg: '#ffffff', t: 'cond', w: 12, h: 98 },
+  'mind-strength': { bg: '#ffffff', fg: '#84242c', w: 9, h: 92 },
+  'daymakers': { bg: '#fff301', fg: '#161600', t: 'cond', w: 10, h: 95 },
+  'everyone-deserves': { bg: '#187f86', fg: '#ffffff', t: 'cond', w: 11, h: 97 },
+  'life-is-luck': { bg: '#ffffff', fg: '#c8201f', t: 'serif', w: 11, h: 100 },
+  'when-did-you': { bg: '#180901', fg: '#f39a2d', w: 9, h: 92 },
+  'get-better': { bg: '#8ec441', fg: '#000000', w: 11, h: 96 },
+  'becoming-unforgettable': { bg: '#6d1fb5', fg: '#ffffff', w: 11, h: 98 },
+  'hidden-strengths': { bg: '#f0f0ee', fg: '#c4562b', t: 'cond', w: 9, h: 90 },
+  'pressure-code': { bg: '#eef002', fg: '#050301', t: 'ital', w: 10, h: 94 },
+  'who-rocked': { bg: '#0d4a63', fg: '#ffffff', t: 'cond', w: 8, h: 88 },
+  'unconscious-bias': { bg: '#f9f6e8', fg: '#000000', t: 'cond', w: 11, h: 97 },
+  'deliver': { bg: '#095498', fg: '#ffffff', t: 'wide', w: 10, h: 92 },
+  'breaking-burnout': { bg: '#f0d3d2', fg: '#3b4a72', w: 9, h: 95 },
+  'strikingly-different': { bg: '#01aff1', fg: '#00222f', t: 'light', w: 10, h: 91 },
+  'ultimate-mentorship': { bg: '#ffffff', fg: '#27364f', t: 'serif', w: 11, h: 97 },
+  'hidden-value': { bg: '#24332f', fg: '#dfeaec', w: 10, h: 93 },
+  'strong-enough': { bg: '#f3f5f7', fg: '#3f7d33', t: 'light', w: 8, h: 90 },
+  'marketing-mess': { bg: '#3fa63c', fg: '#0c1f0c', t: 'cond', w: 9, h: 90 },
+  'breakproof': { bg: '#5e9cc9', fg: '#fffb20', t: 'cond', w: 9, h: 95 },
+  'carbon-based-learning': { bg: '#216085', fg: '#ffffff', t: 'cond', w: 10, h: 98 },
+  'master-mentors-2': { bg: '#ffffff', fg: '#3c8a2b', t: 'wide', w: 10, h: 94 },
+  'inherited-machine': { bg: '#dcd3bf', fg: '#1d1d1d', t: 'serif', w: 9, h: 92 },
+  'stay-dangerous': { bg: '#2c2c2c', fg: '#f8f4ec', t: 'serif', w: 8, h: 90 },
+};
+const shelf = Object.keys(spine).map(k => { const b = books.find(x => x.img === k)!; return { ...b, ...spine[k], ar: b.w / b.h }; });
+// Spines carry surnames, as printed ones do.
+const surnames = (who: string) => who.replace(/, M\.D\./, '').split(/ · | & /).map(n => n.trim().split(' ').pop()).join(' · ');
+// Long titles leave room for the lead author only; the label below names everyone.
+const lead = new Set(['everyone-deserves', 'parenting-wrong-turns', 'unconscious-bias']);
+const spineName = (b: { img: string; who: string }) => lead.has(b.img) ? surnames(b.who).split(' · ')[0] : surnames(b.who);
+const open = 'daymakers';
+const first = shelf.find(b => b.img === open)!;
 const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 ---
-
-<CoverLayout title="Straw Dogs Development · Books for speakers, founders and experts">
-
-<nav class="nav" aria-label="Main">
-  <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="Straw Dogs Development home">
-      <img src="/images/dog-mark.png" alt="" width="363" height="238">
-      <span class="brand-text"><span class="wordmark">Straw Dogs <span>Development</span></span><span class="tagline">The art and science of moving people to action.</span></span>
-    </a>
-    <div class="nav-links">
-      <a href="#work">The Work</a>
-      <a href="#team">The Team</a>
-      <a href="#introductions">Introductions</a>
-    </div>
-    <a class="btn nav-cta" href="#start">Start here</a>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
-  </div>
-  <div class="mmenu" id="mmenu">
-    <a href="#work">The Work</a>
-    <a href="#team">The Team</a>
-    <a href="#introductions">Introductions</a>
-    <a href="#start">Start here</a>
-  </div>
-</nav>
-
-<main id="top">
-
-<!-- ============ 01 · THE COVER ============ -->
-<header class="cover" aria-labelledby="h1">
-  <p class="ghost-book" aria-hidden="true">Books</p>
-  <div class="wrap">
-    <p class="mast"><span class="issue">Salt Lake City, Utah · 2026</span></p>
-    <div class="cover-grid">
-      <div class="cover-copy">
-        <h1 id="h1">Your name. <em>Our hands.</em></h1>
-      </div>
-      <div class="fan-wrap">
-        <div class="fan">
-          <img class="b1" src="/images/covers/life-is-luck.webp" alt="Life is Luck by John Morgan" width="320" height="460" loading="eager">
-          <img class="b2" src="/images/covers/stupider-people.webp" alt="Stupider People Have Done It by Jay Schwedelson" width="303" height="460" loading="eager">
-          <img class="f1" src="/images/covers/daymakers.webp" alt="The Daymaker Difference by Jay O’Brien and Jeff Jackel" width="307" height="441" loading="eager" fetchpriority="high">
-          <span class="fan-cap" aria-hidden="true">On the cover · 2026</span>
-        </div>
-      </div>
-      <ul class="lines" aria-label="In this issue">
-        <li><span class="cl-a">#1 on Amazon, three categories</span><span class="cl-b">The Daymaker Difference</span></li>
-        <li><span class="cl-a">Over thirty titles</span><span class="cl-b">Lisa Nichols · John Morgan · FranklinCovey</span></li>
-        <li><span class="cl-a">Page to screen</span><span class="cl-b">The Best Christmas Pageant Ever · Lionsgate, 2024</span></li>
-      </ul>
-    </div>
-  </div>
+<ShelfLayout title="Straw Dogs Development · Books for speakers, founders and experts">
+<header class="top">
+  <a class="name" href="/"><img src="/images/dog-mark.png" alt="" width="363" height="238" />Straw Dogs Development</a>
+  <nav aria-label="Main"><a href="#team">Who we are</a><a href="#start">Free tools</a><a href="#introductions">Write to us</a></nav>
 </header>
-
-<!-- ============ 02 · COVER STORIES: the conversation ============ -->
-<section class="section tint" id="stories" aria-label="Cover stories">
-  <div class="wrap">
-    <div class="spread">
-      <div class="dm-stage">
-        <img class="dm-photo" src="/images/platte-number-one.webp" alt="Platte F. Clark smiling and holding up one finger" width="1400" height="1447" loading="lazy" decoding="async">
-        <div class="thread" id="thread" role="group" aria-label="Messages from authors">
-          <p class="from">Jeff Jackel · co-author</p>
-          <p class="bubble in">Platte! We did it!! We’re #1 in all three categories!!!</p>
-          <p class="bubble out">That’s awesome! Congrats!!</p>
-        </div>
-        <div class="thread-ctrl" id="thread-ctrl" hidden><span class="dots" aria-hidden="true"></span><button type="button" id="thread-pause" aria-pressed="false">Pause</button></div>
-        <script type="application/json" id="thread-data" is:inline set:html={JSON.stringify(threads)}></script>
-      </div>
-      <div class="gutter" aria-hidden="true"></div>
-      <div class="dm-copy" id="panels">
-        {stories.map((st, k) => (
-          <article class={k === 0 ? 'panel on' : 'panel'} aria-hidden={k === 0 ? undefined : 'true'}>
-            <p class="kicker">{st.kicker}</p>
-            {k === 0 ? <h2 class="h2">{st.h} <span class="turn">{st.em}</span></h2> : <h3 class="h2">{st.h} <span class="turn">{st.em}</span></h3>}
-            <ol class="ledger">
-              {st.rows.map(r => <li><span class="no">{r[0]}</span><span class="cat">{r[1]}</span><span class="lst">{r[2]}</span></li>)}
-            </ol>
-            <div class="bookline">
-              <img src={`/images/covers/${st.book.img}.webp`} alt={`${st.book.t} book cover`} width={st.book.w} height={st.book.h} loading="lazy">
-              <div><p class="t">{st.book.t}</p><p class="s">{st.book.s}</p><p class="w">{st.book.who}</p></div>
-            </div>
-          </article>
-        ))}
-      </div>
+<main>
+  <section class="hero" id="work" aria-labelledby="h">
+    <div class="say">
+      <h1 id="h">Every book on this shelf has someone else’s name on it.</h1>
+      <p>We develop and write books with speakers, founders and experts. Two people do the work, Platte and Kennidy Clark, in Salt Lake City.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ 03 · THE COLLECTION ============ -->
-<section class="section dark" id="work" aria-labelledby="work-h">
-  <div class="wrap">
-    <div class="coll-head"><h2 class="h2" id="work-h">The <span class="turn">collection</span></h2><p>{books.length} titles · leadership, sales, performance, memoir</p></div>
-    <ul class="coll" id="books">
-      {books.map((b, i) => (
-        <li><img src={`/images/covers/${b.img}.webp`} alt={`${b.title}, ${b.who}`} width={b.w} height={b.h} loading={i < 6 ? 'eager' : 'lazy'} decoding="async"></li>
+    <div class="shelf" id="shelf" role="group" aria-label="Books Straw Dogs has worked on">
+      {shelf.map(b => (
+        <button type="button" class:list={['book', b.t, { on: b.img === open }]} aria-pressed={b.img === open ? 'true' : 'false'}
+          aria-label={`${b.title}, ${b.who}`} data-t={b.title} data-w={b.who} data-c={b.cat}
+          style={`--bg:${b.bg};--fg:${b.fg};--w:${b.w};--h:${b.h};--ar:${b.ar.toFixed(3)}`}>
+          <span class="sp" aria-hidden="true"><b>{b.title}</b><i>{spineName(b)}</i></span>
+          <img src={`/images/covers/${b.img}.webp`} alt="" loading={b.img === open ? 'eager' : 'lazy'} />
+        </button>
       ))}
-    </ul>
-    <button class="ghostbtn showall" id="showall" type="button" aria-expanded="false" aria-controls="books" hidden>See all {books.length}</button>
-  </div>
-</section>
+    </div>
+    <p class="label" aria-live="polite"><b id="lt">{first.title}</b><span id="lw">{first.who}</span><span id="lc">{first.cat}</span><span class="hint">Pull another one off the shelf.</span></p>
+  </section>
 
-<!-- ============ 04 · THE TWO WHO WRITE IT ============ -->
-<section class="section mast2 dark" id="team" aria-labelledby="team-h">
-  <div class="wrap mast-grid">
-    <div class="mast-pic"><img class="pp" src="/images/platte-studio.webp" alt="Platte F. Clark" width="1400" height="1120" loading="lazy"><img class="kp" src="/images/kennidy-800.webp" alt="Kennidy Clark" width="800" height="800" loading="lazy"></div>
-    <div>
-      <h2 class="h2" id="team-h">The two people you meet are <span class="turn">the two who write with you.</span></h2>
-      <p class="mast-p">Every Straw Dogs book is written end to end by the same two people. No hand-off, no subcontractor in another time zone.</p>
-      <div class="names-list">
-        <div class="who" tabindex="0"><img src="/images/platte-studio.webp" alt="" width="1400" height="1120" loading="lazy"><p><b>Platte F. Clark</b><span>Founder · credited screenwriter, Lionsgate · Bad Unicorn trilogy, Simon &amp; Schuster · three decades of curriculum for FranklinCovey and VitalSmarts · WGA · MS English/Instructional Design · BS Philosophy, <i>cum laude</i></span></p></div>
-        <div class="who kc" tabindex="0"><img src="/images/kennidy.webp" alt="" width="560" height="560" loading="lazy"><p><b>Kennidy Clark</b><span>Ghostwriter · instructional design · copywriting and scriptwriting · BA in English, <i>cum laude</i></span></p></div>
+  <section class="jeff" aria-label="The Daymaker Difference">
+    <div class="in">
+      <div class="words">
+        <blockquote><span>Platte!</span> <span>We did it!!</span> <span>We’re #1 in all</span> <span>three categories!!!</span></blockquote>
+        <p class="by">Text message from Jeff Jackel, co-author of The Daymaker Difference</p>
+        <p class="facts">The book he wrote with Jay O’Brien went to #1 on Amazon’s new releases in Marketing and in Sales &amp; Selling, and #1 on the best-seller list in Customer Relations.</p>
+      </div>
+      <figure>
+        <figcaption>Platte wrote back: “That’s awesome! Congrats!!”</figcaption>
+        <img src="/images/platte-number-one.webp" alt="Platte F. Clark holding up one finger" width="1400" height="1447" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="say-so" style="--c:#6d1fb5;--k:#fff" aria-label="Lisa Nichols">
+    <div class="txt">
+      <blockquote>“We needed a writer who was phenomenal.”</blockquote>
+      <p class="by">Lisa Nichols, author of Becoming Unforgettable</p>
+      <p>Multiple bestselling author, featured in <i>The Secret</i> and on Oprah. She said it on stage at Speak &amp; Write in Houston. The book comes out from Simon &amp; Schuster in 2027.</p>
+    </div>
+    <div class="pic"><img src="/images/lisa-platte-houston.webp" alt="Lisa Nichols on stage with her hand on Platte Clark’s shoulder" loading="lazy" style="object-position:50% 20%" /></div>
+  </section>
+
+  <section class="say-so flip" style="--c:#d62b1c;--k:#fff" aria-label="Jay Schwedelson">
+    <div class="txt">
+      <blockquote>“Platte really nailed it, which is no small feat ’cause I handed him a bit of chaos.”</blockquote>
+      <p class="by">Jay Schwedelson, author of Stupider People Have Done It</p>
+      <p>A #1 bestseller in 2026.</p>
+    </div>
+    <div class="pic"><img src="/images/platte-jay-large.webp" alt="Jay Schwedelson pointing at his book, which Platte Clark is holding" loading="lazy" style="object-position:50% 4%" /></div>
+  </section>
+
+  <section class="duo" aria-label="Jason Stacy and Luke Falk">
+    <div style="--c:#eef002;--k:#111">
+      <img src="/images/jason-platte.webp" alt="Jason Stacy and Platte Clark" loading="lazy" style="object-position:50% 22%" />
+      <div class="txt">
+        <blockquote>“Platte didn’t just help with my ideas. He created some that fit perfectly into what I do.”</blockquote>
+        <p class="by">Jason Stacy, author of The Pressure Code</p>
+        <p>Performance coach to Aryna Sabalenka.</p>
       </div>
     </div>
-  </div>
-</section>
+    <div style="--c:#84242c;--k:#fff">
+      <img src="/images/luke-falk-platte.webp" alt="Luke Falk holding The Mind Strength Playbook beside Platte Clark" loading="lazy" style="object-position:50% 88%" />
+      <div class="txt">
+        <blockquote>“If you’re looking to write a book, call Platte.”</blockquote>
+        <p class="by">Luke Falk, author of The Mind Strength Playbook</p>
+        <p>Former NFL quarterback.</p>
+      </div>
+    </div>
+  </section>
 
-<!-- ============ START HERE: free tools ============ -->
-<section class="section free dark" id="start" aria-labelledby="free-h">
-  <div class="wrap">
-    <div class="free-head">
-      <h2 class="h2" id="free-h">Start here. <span class="turn">Start free.</span></h2>
+  <section class="todd" aria-label="Todd Davis">
+    <img src="/images/covers/get-better.webp" alt="Get Better by Todd Davis" width="302" height="460" loading="lazy" />
+    <div>
+      <blockquote>“Every time I book a keynote from my book, I thank you!”</blockquote>
+      <p class="by">Todd Davis, author of Get Better</p>
+      <p>Chief People Officer, FranklinCovey.</p>
     </div>
-    <div class="cards">
-      <article class="fcard">
-        <p class="price">Free · 10 min</p>
-        <h3>The Thought Leader Compass</h3>
-        <p>A written read of your authority profile: your Primary and Secondary types, and the kind of book those styles produce.</p>
-        <a href="https://platteclark.com/assessment" target="_blank" rel="noopener">Take the Compass ↗</a>
-      </article>
-      <article class="fcard">
-        <p class="price">Free · One chapter</p>
-        <h3>The Conviction Engine Diagnostic</h3>
-        <p>Send one chapter and find out which of the six stages stalls.</p>
-        <a href="https://conviction-engine-diagnostic.netlify.app/" target="_blank" rel="noopener">Check one chapter, free ↗</a>
-      </article>
-      <article class="fcard">
-        <p class="price mute">Project Engagement</p>
-        <h3>The Complete Manuscript Diagnostic</h3>
-        <p>The full Straw Dogs read on a draft manuscript.</p>
-        <a href="mailto:platte@strawdogsdev.com?subject=Complete%20Manuscript%20Diagnostic">Ask about a full manuscript read →</a>
-      </article>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ BY INTRODUCTION ============ -->
-<section class="door dark" id="introductions" aria-labelledby="door-h">
-  <div class="wrap">
-    <div>
-      <h2 id="door-h">By <em>introduction.</em></h2>
-      <p class="lede">Nearly every book we write starts with a recommendation, so you’re in the right place. Leave a short note, tell us who sent you, and we’ll find a time to talk.</p>
-      <p class="alt">Rather talk first? <a href={CALENDLY} target="_blank" rel="noopener">Pick a time ↗</a><br>platte@strawdogsdev.com</p>
+  <section class="pair" id="team" aria-labelledby="team-h">
+    <div class="pics">
+      <img src="/images/platte-table.webp" alt="Platte F. Clark" loading="lazy" />
+      <img src="/images/kennidy-800.webp" alt="Kennidy Clark" loading="lazy" />
     </div>
-    <div>
-      <form class="note" id="intro-form" name="introduction" method="POST" action="/" data-netlify="true" netlify-honeypot="company">
-        <input type="hidden" name="form-name" value="introduction">
-        <p class="hp"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></p>
-        <label for="f-who">Who sent you?<input id="f-who" name="who" autocomplete="off" placeholder="A name is plenty"></label>
-        <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
-        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-        <label for="f-book">The book, in a line<textarea id="f-book" name="book" rows="2"></textarea></label>
-        <button type="submit">Send the note →</button>
+    <div class="names">
+      <div><h3>Platte F. Clark</h3><p>Founder. He co-wrote the Lionsgate film <i>The Best Christmas Pageant Ever</i>, wrote the Bad Unicorn novels for Simon &amp; Schuster, and spent three decades on curriculum for FranklinCovey and VitalSmarts. WGA member. MS in English/Instructional Design, BS in Philosophy, <i>cum laude</i>.</p></div>
+      <div><h3>Kennidy Clark</h3><p>Ghostwriter, with work in instructional design, copywriting and scriptwriting. BA in English, <i>cum laude</i>.</p></div>
+    </div>
+    <div class="how">
+      <h2 id="team-h">The two people you meet are the two who do the work.</h2>
+      <p>Some authors come to us with a full draft, some with an idea and a deadline. We develop the book, write as much of it as you need, and stay with it from the first call to the finished manuscript.</p>
+    </div>
+  </section>
+
+  <section class="free" id="start" aria-labelledby="free-h">
+    <h2 id="free-h">Two free places to start.</h2>
+    <div class="two">
+      <div><h3><a href="https://platteclark.com/assessment" target="_blank" rel="noopener">Find out what kind of book is yours to write</a></h3><p>The Thought Leader Compass is twenty questions and takes about ten minutes. It names your Primary and Secondary styles and the kind of book they produce.</p></div>
+      <div><h3><a href="https://conviction-engine-diagnostic.netlify.app/?src=strawdogs" target="_blank" rel="noopener">Send us one chapter</a></h3><p>The Conviction Engine Diagnostic reads it against the six stages of a story that moves people, and shows you which one stalls.</p></div>
+    </div>
+    <p class="draft">If you have a finished draft, <a href="mailto:platte@strawdogsdev.com?subject=Complete%20Manuscript%20Diagnostic">ask about the Complete Manuscript Diagnostic</a>, our full read of the whole book.</p>
+  </section>
+
+  <section class="intro" id="introductions" aria-labelledby="intro-h">
+    <h2 id="intro-h"><label for="f-who">Who sent you?</label></h2>
+    <form id="intro-form" name="introduction" method="POST" action="/" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="introduction" />
+      <p class="hp"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off" /></label></p>
+      <input class="who" id="f-who" name="who" autocomplete="off" placeholder="A name is plenty" />
+      <div class="rest">
+        <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required /></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required /></label>
+        <label class="wide" for="f-book">The book, in a line<textarea id="f-book" name="book" rows="2"></textarea></label>
+        <div class="send"><button type="submit">Send the note</button><p>Most of our books start with a recommendation. If you’d rather talk first, <a href={CALENDLY} target="_blank" rel="noopener">pick a time</a>.</p></div>
         <p class="err" id="intro-err" role="alert" hidden>That didn’t go through. Please email platte@strawdogsdev.com.</p>
-      </form>
-      <div class="done" id="intro-done" tabindex="-1" hidden>
-        <p>Thank you. Your note is with Platte.</p>
-        <p>If you’d like to put a time on the calendar now, <a href={CALENDLY} target="_blank" rel="noopener">pick one here ↗</a>.</p>
       </div>
+    </form>
+    <div class="done" id="intro-done" tabindex="-1" hidden>
+      <p>Thank you. Your note is with Platte.</p>
+      <p>If you’d like to put a time on the calendar now, <a href={CALENDLY} target="_blank" rel="noopener">pick one here</a>.</p>
     </div>
-  </div>
-</section>
-
+  </section>
 </main>
-
-<footer class="dark">
-  <div class="wrap">
-    <div class="f-grid">
-      <div>
-        <a class="brand" href="#top" aria-label="Straw Dogs Development home"><img src="/images/dog-mark.png" alt="" width="363" height="238" loading="lazy"><span class="brand-text"><span class="wordmark">Straw Dogs <span>Development</span></span><span class="tagline">The art and science of moving people to action.</span></span></a>
-        <p class="f-tag">Behavior-change books with chapters. Not transcripts with covers.</p>
-        <p class="f-contact"><a href="mailto:platte@strawdogsdev.com">platte@strawdogsdev.com</a><br>Salt Lake City, Utah</p>
-      </div>
-      <div>
-        <p class="f-label">Across the Brand</p>
-        <ul class="f-list">
-          <li><a href="https://platteclark.com" target="_blank" rel="noopener">platteclark.com</a><span>Principal’s site</span></li>
-          <li><a href="https://authorunknown.fm" target="_blank" rel="noopener">authorunknown.fm</a><span>The podcast</span></li>
-        </ul>
-      </div>
-      <div>
-        <p class="f-label">Platte’s Representation</p>
-        <ul class="f-list">
-          <li><span>Grey + Miller</span><span>Nonfiction</span></li>
-          <li><span>East West Literary</span><span>Fiction</span></li>
-          <li><span>Plain Text Talent</span><span>Film / TV</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="f-bottom"><span>© 2026 Straw Dogs Development</span><em>Story is a technology. Not a talent.</em></div>
-  </div>
+<footer>
+  <div><p class="name">Straw Dogs Development</p><p>The art and science of moving people to action.</p><p><a href="mailto:platte@strawdogsdev.com">platte@strawdogsdev.com</a><br />Salt Lake City, Utah</p><p>© 2026</p></div>
+  <ul><li><a href="https://platteclark.com" target="_blank" rel="noopener">platteclark.com</a></li><li><a href="https://authorunknown.fm" target="_blank" rel="noopener">authorunknown.fm</a>, the podcast</li></ul>
+  <div><p>Platte is represented by Grey + Miller for nonfiction, East West Literary for fiction, and Plain Text Talent for film and TV.</p></div>
 </footer>
-</CoverLayout>
+<script>
+  const shelf = document.getElementById('shelf')!;
+  const books = [...shelf.querySelectorAll<HTMLButtonElement>('.book')];
+  const set = (id: string, v = '') => { document.getElementById(id)!.textContent = v; };
+  function pull(b: HTMLButtonElement) {
+    for (const x of books) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }
+    set('lt', b.dataset.t); set('lw', b.dataset.w); set('lc', b.dataset.c);
+  }
+  shelf.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');
+    if (b) pull(b);
+  });
+  shelf.addEventListener('keydown', (e) => {
+    const i = books.indexOf(document.activeElement as HTMLButtonElement);
+    const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+    if (i < 0 || !books[n]) return;
+    e.preventDefault(); books[n].focus(); pull(books[n]);
+  });
+  // On phones the shelf scrolls sideways: start with the open book in view.
+  const on = shelf.querySelector<HTMLElement>('.book.on');
+  if (on && shelf.scrollWidth > shelf.clientWidth) shelf.scrollLeft = on.offsetLeft - (shelf.clientWidth - on.offsetWidth) / 2;
+
+  // Introduction note: posts to Netlify Forms without leaving the page. Falls back to a normal POST without JS.
+  const form = document.getElementById('intro-form') as HTMLFormElement;
+  const done = document.getElementById('intro-done')!, err = document.getElementById('intro-err')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); err.hidden = true;
+    const btn = form.querySelector('button')!; btn.disabled = true;
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form) as any).toString() });
+      if (!r.ok) throw new Error(String(r.status));
+      form.hidden = true; done.hidden = false; done.focus();
+    } catch { err.hidden = false; btn.disabled = false; }
+  });
+</script>
+</ShelfLayout>

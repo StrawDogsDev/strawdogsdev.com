@@ -1,0 +1,145 @@
+/* Homepage. The look comes from the books: a grey wall, one typeface, and
+   colour only where a real cover supplies it. */
+:root { --wall:#dfe2e1; --ink:#111; --pad:clamp(20px,4vw,56px); --shelf:clamp(300px,50vh,470px); }
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--wall); color:var(--ink); font-family:'Archivo',Helvetica,Arial,sans-serif; font-size:1.125rem; line-height:1.5; -webkit-font-smoothing:antialiased; }
+img { display:block; max-width:100%; }
+a { color:inherit; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+:focus-visible { outline:3px solid #111; outline-offset:3px; }
+
+.top { display:flex; align-items:center; gap:1.75rem; padding:20px var(--pad); }
+.top .name { display:flex; align-items:center; gap:.7rem; margin-right:auto; font-weight:700; font-size:1.15rem; text-decoration:none; }
+.top .name img { width:44px; height:auto; }
+.top a { text-underline-offset:.25em; text-decoration-thickness:1px; }
+.top nav { display:flex; gap:1.75rem; font-size:1rem; }
+
+/* The hero: a sentence, then the books. */
+.hero { display:flex; flex-direction:column; min-height:calc(100svh - 72px); }
+.say { padding:clamp(28px,6vh,72px) var(--pad) clamp(28px,5vh,56px); display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:clamp(1.5rem,5vw,5rem); align-items:end; margin-bottom:auto; }
+h1 { font-weight:760; font-stretch:92%; font-size:clamp(2.35rem,5.1vw,5rem); line-height:1; letter-spacing:-.028em; text-wrap:balance; }
+.say p { max-width:34ch; text-wrap:balance; }
+
+.shelf { display:flex; align-items:flex-end; height:var(--shelf); padding:0 var(--pad); gap:2px; border-bottom:14px solid #111; }
+.book { position:relative; flex:var(--w) 1 0; min-width:0; height:calc(var(--h) * 1%); background:var(--bg); color:var(--fg); overflow:hidden; transition:flex-grow .45s cubic-bezier(.2,.8,.2,1), flex-basis .45s cubic-bezier(.2,.8,.2,1), transform .2s; }
+.book:not(.on):hover { transform:translateY(-10px); }
+.book .sp { position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; writing-mode:vertical-rl; text-orientation:sideways; padding:16px 0 14px; white-space:nowrap; overflow:hidden; font-weight:700; font-size:clamp(.74rem,1.12vw,1.02rem); line-height:1; gap:14px; }
+.book .sp i { font-style:normal; font-weight:500; font-size:.72em; opacity:.85; overflow:hidden; text-overflow:ellipsis; min-height:0; }
+.cond .sp b { font-weight:850; font-stretch:66%; font-size:1.28em; }
+.wide .sp b { font-weight:700; font-stretch:115%; font-size:.86em; }
+.light .sp b { font-weight:400; }
+.ital .sp b { font-weight:850; font-style:italic; font-stretch:80%; font-size:1.12em; }
+.serif .sp b { font-family:'Libre Caslon Text',Georgia,serif; font-weight:700; font-size:.92em; }
+.book img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .2s; }
+.book.on { flex:0 0 calc(var(--shelf) * var(--h) / 100 * var(--ar)); cursor:default; }
+.book.on .sp { opacity:0; }
+.book.on img { opacity:1; }
+
+.label { background:#111; color:#fff; padding:14px var(--pad) 20px; display:flex; flex-wrap:wrap; gap:.2rem 1.5rem; font-size:1rem; min-height:3.9rem; }
+.label b { font-weight:700; }
+.label span { color:#c9c9c9; }
+.label .hint { margin-left:auto; }
+
+/* Jeff: his text is the headline, on his book's yellow. */
+.jeff { background:#fff301; color:#161600; position:relative; overflow:hidden; }
+.jeff .in { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:0 clamp(1rem,3vw,3rem); padding:clamp(56px,9vw,120px) var(--pad) 0; align-items:end; }
+.jeff .words { padding-bottom:clamp(48px,8vw,110px); }
+.jeff blockquote { font-weight:860; font-stretch:74%; font-size:clamp(3rem,7.4vw,8rem); line-height:.9; letter-spacing:-.022em; }
+.jeff blockquote span { display:block; white-space:nowrap; }
+.jeff .by { margin-top:1.6rem; font-weight:700; }
+.jeff .facts { margin-top:.4rem; max-width:46ch; }
+.jeff figure { align-self:end; }
+.jeff figure img { width:100%; height:auto; aspect-ratio:1400/1130; object-fit:cover; object-position:50% 100%; }
+.jeff figcaption { padding-left:4%; margin-bottom:.8rem; max-width:24ch; }
+
+@media (max-width:760px) {
+  :root { --shelf:340px; }
+  .top { flex-wrap:wrap; gap:.6rem 1.75rem; padding-bottom:0; }
+  .top nav { width:100%; gap:1.4rem; }
+  .hero { min-height:0; }
+  .say { grid-template-columns:1fr; align-items:start; gap:1.1rem; }
+  .shelf { overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .shelf::-webkit-scrollbar { display:none; }
+  .book { flex:0 0 calc(var(--w) * 4px); }
+  .book .sp { font-size:.92rem; }
+  .label .hint { margin-left:0; width:100%; }
+  .jeff .in { grid-template-columns:1fr; }
+  .jeff .words { padding-bottom:36px; }
+  .jeff blockquote { font-size:12.4vw; }
+  .jeff figure { width:88%; margin-left:auto; }
+}
+@media (prefers-reduced-motion:reduce) { .book, .book img { transition:none; } }
+
+/* The other authors: each quote on the colour of that author's own book. */
+.say-so { display:grid; grid-template-columns:1fr 1fr; background:var(--c); color:var(--k); }
+.say-so.flip .pic { order:-1; }
+.say-so .pic { min-height:clamp(420px,52vw,760px); position:relative; }
+.say-so .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.say-so .txt { padding:clamp(48px,6vw,96px) var(--pad); display:flex; flex-direction:column; justify-content:flex-end; }
+.say-so blockquote, .duo blockquote, .todd blockquote { font-weight:760; font-stretch:88%; letter-spacing:-.026em; line-height:1; text-wrap:balance; }
+.say-so blockquote { font-size:clamp(2.4rem,4.7vw,5rem); }
+.by { margin-top:1.6rem; font-weight:700; }
+.by + p { max-width:44ch; }
+
+.duo { display:grid; grid-template-columns:1fr 1fr; }
+.duo > div { background:var(--c); color:var(--k); display:flex; flex-direction:column; }
+.duo img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
+.duo .txt { padding:clamp(32px,4vw,56px) var(--pad) clamp(40px,5vw,72px); }
+.duo blockquote { font-size:clamp(1.9rem,3.1vw,3.2rem); line-height:1.04; }
+
+.todd { background:#8ec441; color:#0b1202; display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(1.5rem,5vw,5rem); padding:clamp(48px,6vw,88px) var(--pad); align-items:center; }
+.todd img { width:clamp(130px,19vw,280px); height:auto; }
+.todd blockquote { font-size:clamp(2.1rem,4.7vw,5rem); }
+
+/* Platte and Kennidy */
+.pair { background:#111; color:#fff; }
+.pair .pics { display:grid; grid-template-columns:1fr 1fr; }
+.pair .pics img { width:100%; height:clamp(320px,56vw,820px); object-fit:cover; object-position:50% 22%; }
+.pair .names { display:grid; grid-template-columns:1fr 1fr; }
+.pair .names > div { padding:1.6rem var(--pad) 0; }
+.pair h3 { font-size:1.5rem; font-weight:760; letter-spacing:-.01em; }
+.pair .names p { max-width:46ch; color:#d6d6d6; margin-top:.3rem; }
+.pair .how { padding:clamp(48px,7vw,104px) var(--pad); display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:1.5rem clamp(1.5rem,5vw,5rem); align-items:end; }
+h2 { font-weight:760; font-stretch:92%; font-size:clamp(2.1rem,4.4vw,4.4rem); line-height:1; letter-spacing:-.028em; text-wrap:balance; }
+
+/* Free tools: two sentences, two links. */
+.free { padding:clamp(56px,8vw,120px) var(--pad); }
+.free .two { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem clamp(1.5rem,5vw,5rem); margin-top:clamp(2rem,4vw,3.5rem); }
+.free h3 a { font-size:clamp(1.5rem,2.3vw,2.2rem); font-weight:700; line-height:1.1; letter-spacing:-.018em; text-decoration-thickness:2px; text-underline-offset:.16em; }
+.free h3 a:hover { text-decoration-thickness:5px; }
+.free h3 { text-wrap:balance; }
+.free .two p { margin-top:.8rem; max-width:42ch; }
+.free .draft { margin-top:clamp(2rem,4vw,3.5rem); max-width:62ch; }
+
+/* The form's first question is the headline. */
+.intro { background:#111; color:#fff; padding:clamp(56px,8vw,120px) var(--pad) clamp(56px,7vw,104px); }
+.intro h2 { font-size:clamp(3rem,9.4vw,9.5rem); font-stretch:78%; font-weight:850; line-height:.92; }
+.intro h2 label { cursor:text; }
+.intro input, .intro textarea { width:100%; font:inherit; color:#fff; background:none; border:0; border-bottom:3px solid #fff; border-radius:0; padding:.35rem 0; }
+.intro input:focus-visible, .intro textarea:focus-visible { outline:none; border-bottom-color:#fff301; }
+.intro ::placeholder { color:#9a9a9a; opacity:1; }
+.intro .who { font-size:clamp(1.5rem,3vw,2.6rem); font-weight:600; margin-top:1.4rem; }
+.intro .rest { display:grid; grid-template-columns:1fr 1fr; gap:2rem clamp(1.5rem,5vw,5rem); margin-top:2.75rem; }
+.intro .rest label { font-weight:700; }
+.intro .rest .wide { grid-column:1/-1; }
+.intro .rest input, .intro .rest textarea { display:block; font-weight:400; font-size:1.25rem; resize:vertical; }
+.intro .send { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:1rem 2.5rem; }
+.intro button { background:#fff301; color:#111; font-weight:760; font-size:1.25rem; padding:.95rem 1.7rem; }
+.intro button:hover { background:#fff; }
+.intro button:disabled { opacity:.6; cursor:default; }
+.intro .hp { position:absolute; left:-6000px; }
+.intro .err { grid-column:1/-1; color:#fff301; }
+.intro .done { font-size:clamp(1.5rem,3vw,2.6rem); font-weight:600; margin-top:1.4rem; line-height:1.2; }
+.intro .done p + p { font-size:1.125rem; font-weight:400; margin-top:1rem; }
+[hidden] { display:none !important; }
+
+footer { padding:clamp(40px,5vw,72px) var(--pad); display:grid; grid-template-columns:minmax(0,1.5fr) 1fr 1fr; gap:2rem clamp(1.5rem,5vw,5rem); font-size:1rem; }
+footer .name { font-weight:700; }
+footer li { list-style:none; }
+@media (max-width:760px) {
+  .say-so, .duo, .pair .how, .free .two, .intro .rest, footer { grid-template-columns:1fr; }
+  .say-so .pic, .say-so.flip .pic { order:-1; min-height:0; aspect-ratio:4/5; }
+  .todd { grid-template-columns:1fr; }
+  .pair .names { gap:1.6rem; grid-template-columns:1fr; }
+  .pair .pics img { height:58vw; }
+}
