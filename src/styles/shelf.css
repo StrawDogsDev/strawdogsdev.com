@@ -20,7 +20,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 h1 { font-weight:760; font-stretch:92%; font-size:clamp(2.35rem,5.1vw,5rem); line-height:1; letter-spacing:-.028em; text-wrap:balance; }
 .say p { max-width:34ch; text-wrap:balance; }
 
-.shelf { display:flex; align-items:flex-end; height:var(--shelf); padding:0 var(--pad); gap:2px; border-bottom:14px solid #111; }
+.shelf { display:flex; align-items:flex-end; height:calc(var(--shelf) + 34px); padding:34px var(--pad) 0; gap:2px; border-bottom:14px solid #111; }
 .book { position:relative; flex:var(--w) 1 0; min-width:0; height:calc(var(--h) * 1%); background:var(--bg); color:var(--fg); overflow:hidden; transition:flex-grow .45s cubic-bezier(.2,.8,.2,1), flex-basis .45s cubic-bezier(.2,.8,.2,1), transform .2s; }
 .book:not(.on):hover { transform:translateY(-10px); }
 .book .sp { position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; writing-mode:vertical-rl; text-orientation:sideways; padding:16px 0 14px; white-space:nowrap; overflow:hidden; font-weight:700; font-size:clamp(.74rem,1.12vw,1.02rem); line-height:1; gap:14px; }
@@ -34,10 +34,13 @@ h1 { font-weight:760; font-stretch:92%; font-size:clamp(2.35rem,5.1vw,5rem); lin
 .book.on { flex:0 0 calc(var(--shelf) * var(--h) / 100 * var(--ar)); cursor:default; }
 .book.on .sp { opacity:0; }
 .book.on img { opacity:1; }
-/* The one with nothing on it yet. */
-.blank .sp b { font-weight:760; }
+/* The one with nothing on it yet: the only pink on the shelf, and the tallest. */
+.blank .sp b { font-weight:860; font-stretch:80%; font-size:1.5em; }
+.blank .sp i { font-weight:700; font-size:.85em; }
 .blank .face { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:13% 10% 10%; text-align:left; opacity:0; transition:opacity .2s; }
 .blank .face b { font-weight:800; font-stretch:80%; font-size:calc(var(--shelf) * .125); line-height:.95; letter-spacing:-.02em; }
+.blank .face b, .blank .face em { display:block; }
+.blank .face em { margin-top:.6em; text-wrap:balance; font-style:italic; font-weight:600; font-size:calc(var(--shelf) * .058); line-height:1.1; }
 .blank .face i { font-style:normal; font-weight:600; font-size:calc(var(--shelf) * .045); }
 .blank.on .face { opacity:1; }
 

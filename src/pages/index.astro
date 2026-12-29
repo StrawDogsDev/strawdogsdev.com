@@ -58,7 +58,7 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
   <section class="hero" id="work" aria-labelledby="h">
     <div class="say">
       <h1 id="h">When will your book join this shelf?</h1>
-      <p>From full ghostwriting to book development, we’re here to turn your life’s experience and IP into a book you’ll be proud of.</p>
+      <p>From full ghostwriting to editorial development, we’re here to turn your life’s experience into a book you’ll be proud of.</p>
     </div>
     <div class="shelf" id="shelf" role="group" aria-label="Books Straw Dogs has worked on">
       {shelf.map(b => (
@@ -71,9 +71,9 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
             </button>
           {b.img === open && (
             <button type="button" class="book blank" aria-pressed="false" aria-label="Your book" data-t="Your book" data-w="Your name" data-c="" data-blank
-              style="--bg:#fff;--fg:#111;--w:12;--h:97;--ar:.667">
+              style="--bg:#ff3b8d;--fg:#111;--w:15;--h:107;--ar:.667">
               <span class="sp" aria-hidden="true"><b>Your book</b><i>Your name</i></span>
-              <span class="face" aria-hidden="true"><b>Your title goes here</b><i>Your name</i></span>
+              <span class="face" aria-hidden="true"><span><b>Your title goes here</b><em>What are you waiting for?</em></span><i>Your name</i></span>
             </button>
           )}
         </>
