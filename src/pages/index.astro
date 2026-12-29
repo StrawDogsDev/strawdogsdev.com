@@ -57,20 +57,29 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
 <main>
   <section class="hero" id="work" aria-labelledby="h">
     <div class="say">
-      <h1 id="h">Every book on this shelf has someone else’s name on it.</h1>
-      <p>We develop and write books with speakers, founders and experts. Two people do the work, Platte and Kennidy Clark, in Salt Lake City.</p>
+      <h1 id="h">When will your book join this shelf?</h1>
+      <p>From full ghostwriting to book development, we’re here to turn your life’s experience and IP into a book you’ll be proud of.</p>
     </div>
     <div class="shelf" id="shelf" role="group" aria-label="Books Straw Dogs has worked on">
       {shelf.map(b => (
-        <button type="button" class:list={['book', b.t, { on: b.img === open }]} aria-pressed={b.img === open ? 'true' : 'false'}
-          aria-label={`${b.title}, ${b.who}`} data-t={b.title} data-w={b.who} data-c={b.cat}
-          style={`--bg:${b.bg};--fg:${b.fg};--w:${b.w};--h:${b.h};--ar:${b.ar.toFixed(3)}`}>
-          <span class="sp" aria-hidden="true"><b>{b.title}</b><i>{spineName(b)}</i></span>
-          <img src={`/images/covers/${b.img}.webp`} alt="" loading={b.img === open ? 'eager' : 'lazy'} />
-        </button>
+        <>
+          <button type="button" class:list={['book', b.t, { on: b.img === open }]} aria-pressed={b.img === open ? 'true' : 'false'}
+              aria-label={`${b.title}, ${b.who}`} data-t={b.title} data-w={b.who} data-c={b.cat}
+              style={`--bg:${b.bg};--fg:${b.fg};--w:${b.w};--h:${b.h};--ar:${b.ar.toFixed(3)}`}>
+              <span class="sp" aria-hidden="true"><b>{b.title}</b><i>{spineName(b)}</i></span>
+              <img src={`/images/covers/${b.img}.webp`} alt="" loading={b.img === open ? 'eager' : 'lazy'} />
+            </button>
+          {b.img === open && (
+            <button type="button" class="book blank" aria-pressed="false" aria-label="Your book" data-t="Your book" data-w="Your name" data-c="" data-blank
+              style="--bg:#fff;--fg:#111;--w:12;--h:97;--ar:.667">
+              <span class="sp" aria-hidden="true"><b>Your book</b><i>Your name</i></span>
+              <span class="face" aria-hidden="true"><b>Your title goes here</b><i>Your name</i></span>
+            </button>
+          )}
+        </>
       ))}
     </div>
-    <p class="label" aria-live="polite"><b id="lt">{first.title}</b><span id="lw">{first.who}</span><span id="lc">{first.cat}</span><span class="hint">Pull another one off the shelf.</span></p>
+    <p class="label" aria-live="polite"><b id="lt">{first.title}</b><span id="lw">{first.who}</span><span id="lc">{first.cat}</span><span class="hint" id="hint">Pull another one off the shelf.</span><a class="hint" id="ask" href="#introductions" hidden>Tell us about it</a></p>
   </section>
 
   <section class="jeff" aria-label="The Daymaker Difference">
@@ -189,6 +198,8 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
   function pull(b: HTMLButtonElement) {
     for (const x of books) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }
     set('lt', b.dataset.t); set('lw', b.dataset.w); set('lc', b.dataset.c);
+    const blank = 'blank' in b.dataset;
+    document.getElementById('hint')!.hidden = blank; document.getElementById('ask')!.hidden = !blank;
   }
   shelf.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');

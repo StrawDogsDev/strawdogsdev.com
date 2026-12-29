@@ -34,6 +34,12 @@ h1 { font-weight:760; font-stretch:92%; font-size:clamp(2.35rem,5.1vw,5rem); lin
 .book.on { flex:0 0 calc(var(--shelf) * var(--h) / 100 * var(--ar)); cursor:default; }
 .book.on .sp { opacity:0; }
 .book.on img { opacity:1; }
+/* The one with nothing on it yet. */
+.blank .sp b { font-weight:760; }
+.blank .face { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:13% 10% 10%; text-align:left; opacity:0; transition:opacity .2s; }
+.blank .face b { font-weight:800; font-stretch:80%; font-size:calc(var(--shelf) * .125); line-height:.95; letter-spacing:-.02em; }
+.blank .face i { font-style:normal; font-weight:600; font-size:calc(var(--shelf) * .045); }
+.blank.on .face { opacity:1; }
 
 .label { background:#111; color:#fff; padding:14px var(--pad) 20px; display:flex; flex-wrap:wrap; gap:.2rem 1.5rem; font-size:1rem; min-height:3.9rem; }
 .label b { font-weight:700; }
