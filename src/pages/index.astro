@@ -36,7 +36,7 @@ const spine: Record<string, { bg: string; fg: string; t?: string; w: number; h: 
   'breakproof': { bg: '#5e9cc9', fg: '#fffb20', t: 'cond', w: 9, h: 95 },
   'carbon-based-learning': { bg: '#216085', fg: '#ffffff', t: 'cond', w: 10, h: 98 },
   'master-mentors-2': { bg: '#ffffff', fg: '#3c8a2b', t: 'wide', w: 10, h: 94 },
-  'inherited-machine': { bg: '#dcd3bf', fg: '#1d1d1d', t: 'serif', w: 9, h: 92 },
+  'your-inner-compass': { bg: '#9fdbe8', fg: '#22333a', t: 'serif', w: 10, h: 96 },
   'staying-dangerous': { bg: '#c51f26', fg: '#ffffff', t: 'cond', w: 10, h: 96 },
 };
 const shelf = Object.keys(spine).map(k => { const b = books.find(x => x.img === k)!; return { ...b, ...spine[k], ar: b.w / b.h }; });
@@ -67,7 +67,7 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
               aria-label={`${b.title}, ${b.who}`} data-t={b.title} data-w={b.who} data-c={b.cat}
               style={`--bg:${b.bg};--fg:${b.fg};--w:${b.w};--h:${b.h};--ar:${b.ar.toFixed(3)}`}>
               <span class="sp" aria-hidden="true"><b>{b.title}</b><i>{spineName(b)}</i></span>
-              <img src={`/images/covers/${b.img}.webp`} alt="" loading={b.img === open ? 'eager' : 'lazy'} />
+              <img {...{ [b.img === open ? 'src' : 'data-src']: `/images/covers/${b.img}.webp` }} alt="" />
             </button>
           {b.img === open && (
             <button type="button" class="book blank" aria-pressed="false" aria-label="Your book" data-t="Your book" data-w="Your name" data-c="" data-blank
@@ -195,7 +195,13 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
   const shelf = document.getElementById('shelf')!;
   const books = [...shelf.querySelectorAll<HTMLButtonElement>('.book')];
   const set = (id: string, v = '') => { document.getElementById(id)!.textContent = v; };
+  // The open cover loads with the page; the rest follow once it's idle, or the moment a book is touched.
+  const load = (b: Element | null) => { const i = b?.querySelector<HTMLImageElement>('img[data-src]'); if (i) { i.src = i.dataset.src!; i.removeAttribute('data-src'); } };
+  const rest = () => books.forEach(load);
+  addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(rest, { timeout: 3000 }) : setTimeout(rest, 1200)));
+  shelf.addEventListener('pointerover', (e) => load((e.target as HTMLElement).closest('.book')));
   function pull(b: HTMLButtonElement) {
+    load(b);
     for (const x of books) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }
     set('lt', b.dataset.t); set('lw', b.dataset.w); set('lc', b.dataset.c);
     const blank = 'blank' in b.dataset;
