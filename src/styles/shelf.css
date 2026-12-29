@@ -59,7 +59,11 @@ h1 { font-weight:760; font-stretch:92%; font-size:clamp(2.35rem,5.1vw,5rem); lin
 .jeff .facts { margin-top:.4rem; max-width:46ch; }
 .jeff figure { align-self:end; }
 .jeff figure img { width:100%; height:auto; aspect-ratio:1400/1130; object-fit:cover; object-position:50% 100%; }
-.jeff figcaption { padding-left:4%; margin-bottom:.8rem; max-width:24ch; }
+/* His text back, in a bubble the blue of his shirt, tail pointing down to him. */
+.jeff figcaption { display:flex; justify-content:center; margin-bottom:.4rem; }
+.jeff figcaption b { position:relative; background:#0f3f97; color:#fff; font-weight:760; font-stretch:86%; font-size:clamp(1.9rem,3.7vw,4rem); line-height:1.02; white-space:nowrap; letter-spacing:-.018em; padding:.5em .7em .56em; border-radius:.75em; }
+.jeff figcaption b::after { content:""; position:absolute; left:38%; top:calc(100% - 1px); width:.85em; height:.6em; background:inherit; clip-path:polygon(0 0,100% 0,62% 22%,34% 58%,22% 100%,16% 52%); }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
 @media (max-width:760px) {
   :root { --shelf:340px; }
@@ -75,6 +79,7 @@ h1 { font-weight:760; font-stretch:92%; font-size:clamp(2.35rem,5.1vw,5rem); lin
   .jeff .in { grid-template-columns:1fr; }
   .jeff .words { padding-bottom:36px; }
   .jeff blockquote { font-size:12.4vw; }
+  .jeff figcaption b { font-size:8.4vw; }
   .jeff figure { width:88%; margin-left:auto; }
 }
 @media (prefers-reduced-motion:reduce) { .book, .book img { transition:none; } }
