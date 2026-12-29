@@ -25,7 +25,7 @@ const spine: Record<string, { bg: string; fg: string; t?: string; w: number; h: 
   'hidden-strengths': { bg: '#f0f0ee', fg: '#c4562b', t: 'cond', w: 9, h: 90 },
   'pressure-code': { bg: '#eef002', fg: '#050301', t: 'ital', w: 10, h: 94 },
   'who-rocked': { bg: '#0d4a63', fg: '#ffffff', t: 'cond', w: 8, h: 88 },
-  'unconscious-bias': { bg: '#f9f6e8', fg: '#000000', t: 'cond', w: 11, h: 97 },
+  'staying-dangerous': { bg: '#c51f26', fg: '#ffffff', t: 'cond', w: 10, h: 96 },
   'deliver': { bg: '#095498', fg: '#ffffff', t: 'wide', w: 10, h: 92 },
   'breaking-burnout': { bg: '#f0d3d2', fg: '#3b4a72', w: 9, h: 95 },
   'strikingly-different': { bg: '#01aff1', fg: '#00222f', t: 'light', w: 10, h: 91 },
@@ -37,7 +37,7 @@ const spine: Record<string, { bg: string; fg: string; t?: string; w: number; h: 
   'carbon-based-learning': { bg: '#216085', fg: '#ffffff', t: 'cond', w: 10, h: 98 },
   'master-mentors-2': { bg: '#ffffff', fg: '#3c8a2b', t: 'wide', w: 10, h: 94 },
   'your-inner-compass': { bg: '#9fdbe8', fg: '#22333a', t: 'serif', w: 10, h: 96 },
-  'staying-dangerous': { bg: '#c51f26', fg: '#ffffff', t: 'cond', w: 10, h: 96 },
+  'unconscious-bias': { bg: '#f9f6e8', fg: '#000000', t: 'cond', w: 11, h: 97 },
 };
 const shelf = Object.keys(spine).map(k => { const b = books.find(x => x.img === k)!; return { ...b, ...spine[k], ar: b.w / b.h }; });
 // Spines carry surnames, as printed ones do.
@@ -63,7 +63,7 @@ const CALENDLY = 'https://calendly.com/platte/progressing_your_book';
     <div class="shelf" id="shelf" role="group" aria-label="Books Straw Dogs has worked on">
       {shelf.map(b => (
         <>
-          <button type="button" class:list={['book', b.t, { on: b.img === open }]} aria-pressed={b.img === open ? 'true' : 'false'}
+          <button type="button" class:list={['book', b.t, { on: b.img === open, long: b.title.length > 30 }]} aria-pressed={b.img === open ? 'true' : 'false'}
               aria-label={`${b.title}, ${b.who}`} data-t={b.title} data-w={b.who} data-c={b.cat}
               style={`--bg:${b.bg};--fg:${b.fg};--w:${b.w};--h:${b.h};--ar:${b.ar.toFixed(3)}`}>
               <span class="sp" aria-hidden="true"><b>{b.title}</b><i>{spineName(b)}</i></span>

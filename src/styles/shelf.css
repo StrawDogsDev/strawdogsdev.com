@@ -75,6 +75,8 @@ h1 { font-weight:760; font-stretch:92%; font-size:clamp(2.35rem,5.1vw,5rem); lin
   .shelf::-webkit-scrollbar { display:none; }
   .book { flex:0 0 calc(var(--w) * 4px); }
   .book .sp { font-size:.92rem; }
+  /* Long titles step down a size so the author's name still fits. */
+  .book.long .sp { font-size:.78rem; }
   .label .hint { margin-left:0; width:100%; }
   .jeff .in { grid-template-columns:1fr; }
   .jeff .words { padding-bottom:36px; }
