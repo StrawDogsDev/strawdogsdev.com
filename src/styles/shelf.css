@@ -108,14 +108,13 @@ h1 { font-weight:760; font-stretch:92%; font-size:clamp(2.35rem,5.1vw,5rem); lin
 .todd img { width:clamp(130px,19vw,280px); height:auto; }
 .todd blockquote { font-size:clamp(2.1rem,4.7vw,5rem); color:#99cc50; }
 
-/* Platte and Kennidy */
+/* Platte and Kennidy. Each photo and its bio share one box, so they stay together on a phone. */
 .pair { background:#111; color:#fff; }
-.pair .pics { display:grid; grid-template-columns:1fr 1fr; }
-.pair .pics img { width:100%; height:clamp(320px,44.5vw,900px); object-fit:cover; object-position:50% 0; }
-.pair .names { display:grid; grid-template-columns:1fr 1fr; }
-.pair .names > div { padding:1.6rem var(--pad) 0; }
+.pair .people { display:grid; grid-template-columns:1fr 1fr; }
+.pair .person img { width:100%; height:clamp(320px,44.5vw,900px); object-fit:cover; object-position:50% 0; }
+.pair .bio { padding:1.6rem var(--pad) 0; }
 .pair h3 { font-size:1.5rem; font-weight:760; letter-spacing:-.01em; }
-.pair .names p { max-width:46ch; color:#d6d6d6; margin-top:.3rem; }
+.pair .bio p { max-width:46ch; color:#d6d6d6; margin-top:.3rem; }
 .pair .how { padding:clamp(48px,7vw,104px) var(--pad); display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:1.5rem clamp(1.5rem,5vw,5rem); align-items:end; }
 h2 { font-weight:760; font-stretch:92%; font-size:clamp(2.1rem,4.4vw,4.4rem); line-height:1; letter-spacing:-.028em; text-wrap:balance; }
 
@@ -155,6 +154,6 @@ footer li { list-style:none; }
   .say-so, .duo, .pair .how, .free .two, .intro .rest, footer { grid-template-columns:1fr; }
   .say-so .pic, .say-so.flip .pic { order:-1; min-height:0; aspect-ratio:4/5; }
   .todd { grid-template-columns:1fr; }
-  .pair .names { gap:1.6rem; grid-template-columns:1fr; }
-  .pair .pics img { height:45vw; }
+  .pair .people { grid-template-columns:1fr; gap:3rem; }
+  .pair .person img { height:auto; aspect-ratio:1; }
 }
