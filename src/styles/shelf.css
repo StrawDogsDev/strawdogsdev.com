@@ -126,6 +126,7 @@ h2 { font-weight:760; font-stretch:92%; font-size:clamp(2.1rem,4.4vw,4.4rem); li
 .free h3 { text-wrap:balance; }
 .free .two p { margin-top:.8rem; max-width:42ch; }
 .free .draft { margin-top:clamp(2rem,4vw,3.5rem); max-width:62ch; }
+.free .draft + .draft { margin-top:1.25rem; }
 
 /* The form's first question is the headline. */
 .intro { background:#111; color:#fff; padding:clamp(56px,8vw,120px) var(--pad) clamp(56px,7vw,104px); }
