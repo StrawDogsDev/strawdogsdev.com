@@ -165,7 +165,9 @@ const first = shelf.find(b => b.img === open)!;
       <div><h3><a href="https://conviction-engine-diagnostic.netlify.app/?src=strawdogs" target="_blank" rel="noopener">Send us one chapter</a></h3><p>The Conviction Engine Diagnostic reads it against the six stages of a story that moves people, and shows you which one stalls.</p></div>
     </div>
     <p class="draft">If you have a finished draft, <a href="mailto:platte@strawdogsdev.com?subject=Complete%20Manuscript%20Diagnostic">ask about the Complete Manuscript Diagnostic</a>, our full read of the whole book.</p>
-    <p class="draft">If you’d rather write it yourself, Platte is teaching free live sessions and an online course this year. <a href="https://platteclark.com/follow?src=strawdogs" target="_blank" rel="noopener">Follow along</a> and he’ll email you when each one is ready.</p>
+    <!-- The dated invitation shows from January 19 until the session ends; the second line shows the rest of the time. -->
+    <p class="draft" data-invite="live" hidden>If you’d rather write it yourself, join Platte on Thursday, February 4, for Before Page One, a free live session. You’ll make six key decisions and leave with a one-page plan. <a href="https://theconvictionengine.com/live?src=strawdogs" target="_blank" rel="noopener">Save your seat</a>.</p>
+    <p class="draft" data-invite="later">If you’d rather write it yourself, Platte is teaching free live sessions and an online course on writing your book this year. <a href="https://platteclark.com/follow?src=strawdogs" target="_blank" rel="noopener">Follow along</a> and he’ll email you when each one is ready.</p>
   </section>
 
   <section class="intro" id="introductions" aria-labelledby="intro-h">
@@ -193,6 +195,8 @@ const first = shelf.find(b => b.img === open)!;
   <div><p>Platte is represented by Grey + Miller for nonfiction, East West Literary for fiction, and Plain Text Talent for film and TV.</p></div>
 </footer>
 <script>
+  if (Date.now() >= Date.parse('2027-01-19T08:00:00Z') && Date.now() < Date.parse('2027-02-04T21:00:00Z')) document.querySelectorAll<HTMLElement>('[data-invite]').forEach((p) => { p.hidden = p.dataset.invite !== 'live'; });
+
   const shelf = document.getElementById('shelf')!;
   const books = [...shelf.querySelectorAll<HTMLButtonElement>('.book')];
   const set = (id: string, v = '') => { document.getElementById(id)!.textContent = v; };
